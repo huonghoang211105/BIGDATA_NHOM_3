@@ -1,0 +1,20 @@
+$ python src/serve.py --top-days
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Gold: output/storage/20261216T161143Z_724c6696/gold | snapshot 16910f90577b
++---------+---------+-----------+------------+--------------+
+|day_index|txn_count|fraud_count|fraud_amount|fraud_rate_pct|
++---------+---------+-----------+------------+--------------+
+|17       |425766   |320        |636928450.15|0.075159      |
+|18       |20999    |268        |544666009.37|1.276251      |
+|29       |54890    |260        |501946774.66|0.473675      |
+|30       |11287    |268        |497002529.51|2.374413      |
+|19       |11300    |256        |460728183.88|2.265487      |
++---------+---------+-----------+------------+--------------+
+
+SUCCESS: The process with PID 26752 (child process of PID 30908) has been terminated.
+SUCCESS: The process with PID 30908 (child process of PID 18080) has been terminated.
+SUCCESS: The process with PID 18080 (child process of PID 9900) has been terminated.
+exit code: 0

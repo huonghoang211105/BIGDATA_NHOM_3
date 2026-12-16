@@ -1,0 +1,47 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- Sort (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Exchange (3)
+            +- HashAggregate (2)
+               +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [4]: [type#1828, amount#1829, isFraud#1836, day_index#1839]
+Batched: false
+Location: InMemoryFileIndex [file:/D:/HOC/NAM 4/nam 4/Tai lieu gui SV/Tai lieu gui SV/code/big_data/BIGDATA_NHOM_3/output/storage/bench_20261216T161507Z/csv]
+ReadSchema: struct<type:string,amount:decimal(20,2),isFraud:int,day_index:int>
+
+(2) HashAggregate
+Input [4]: [type#1828, amount#1829, isFraud#1836, day_index#1839]
+Keys [2]: [day_index#1839, type#1828]
+Functions [3]: [partial_count(1), partial_sum(amount#1829), partial_sum(isFraud#1836)]
+Aggregate Attributes [4]: [count#1878L, sum#1879, isEmpty#1880, sum#1881L]
+Results [6]: [day_index#1839, type#1828, count#1882L, sum#1883, isEmpty#1884, sum#1885L]
+
+(3) Exchange
+Input [6]: [day_index#1839, type#1828, count#1882L, sum#1883, isEmpty#1884, sum#1885L]
+Arguments: hashpartitioning(day_index#1839, type#1828, 200), ENSURE_REQUIREMENTS, [plan_id=2769]
+
+(4) HashAggregate
+Input [6]: [day_index#1839, type#1828, count#1882L, sum#1883, isEmpty#1884, sum#1885L]
+Keys [2]: [day_index#1839, type#1828]
+Functions [3]: [count(1), sum(amount#1829), sum(isFraud#1836)]
+Aggregate Attributes [3]: [count(1)#1866L, sum(amount#1829)#1868, sum(isFraud#1836)#1870L]
+Results [5]: [day_index#1839, type#1828, count(1)#1866L AS txn_count#1867L, sum(amount#1829)#1868 AS total_amount#1869, sum(isFraud#1836)#1870L AS fraud_count#1871L]
+
+(5) Exchange
+Input [5]: [day_index#1839, type#1828, txn_count#1867L, total_amount#1869, fraud_count#1871L]
+Arguments: rangepartitioning(day_index#1839 ASC NULLS FIRST, type#1828 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=2772]
+
+(6) Sort
+Input [5]: [day_index#1839, type#1828, txn_count#1867L, total_amount#1869, fraud_count#1871L]
+Arguments: [day_index#1839 ASC NULLS FIRST, type#1828 ASC NULLS FIRST], true, 0
+
+(7) AdaptiveSparkPlan
+Output [5]: [day_index#1839, type#1828, txn_count#1867L, total_amount#1869, fraud_count#1871L]
+Arguments: isFinalPlan=false
+
+

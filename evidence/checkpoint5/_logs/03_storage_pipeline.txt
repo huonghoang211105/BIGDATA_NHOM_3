@@ -1,0 +1,55 @@
+$ python src/storage_pipeline.py
+[PASS] bronze: manifest SUCCESS: expected=SUCCESS actual=SUCCESS
+[PASS] bronze: SHA-256 trước khi chạy: expected=16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b actual=16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+=== BUILD 20261216T161143Z_724c6696 ===
+[PASS] dimension: khóa type duy nhất: expected=5 actual=5
+[PASS] bronze: số dòng = config: expected=6362620 actual=6362620
+[PASS] input = accepted + rejected: expected=6362620 actual=6362620
+[PASS] silver: tổng số null: expected=0 actual=0
+[PASS] silver: khóa (step,nameOrig,nameDest) duy nhất: expected=6362620 actual=6362620
+[PASS] gold: grain (day_index,type) duy nhất: expected=152 actual=152
+[PASS] gold: số dòng thiếu tên loại: expected=0 actual=0
+[PASS] gold: số nhóm = config: expected=152 actual=152
+[PASS] gold = silver: số giao dịch: expected=6362620 actual=6362620
+[PASS] gold = silver: tổng tiền: expected=1144392944759.77 actual=1144392944759.77
+[PASS] gold = silver: số gian lận: expected=8213 actual=8213
+[PASS] gold: tổng tiền = config: expected=1144392944759.77 actual=1144392944759.77
+[PASS] gold: số gian lận = config: expected=8213 actual=8213
+
+=== BUILD 20261216T161254Z_610d66e1 ===
+[PASS] dimension: khóa type duy nhất: expected=5 actual=5
+[PASS] bronze: số dòng = config: expected=6362620 actual=6362620
+[PASS] input = accepted + rejected: expected=6362620 actual=6362620
+[PASS] silver: tổng số null: expected=0 actual=0
+[PASS] silver: khóa (step,nameOrig,nameDest) duy nhất: expected=6362620 actual=6362620
+[PASS] gold: grain (day_index,type) duy nhất: expected=152 actual=152
+[PASS] gold: số dòng thiếu tên loại: expected=0 actual=0
+[PASS] gold: số nhóm = config: expected=152 actual=152
+[PASS] gold = silver: số giao dịch: expected=6362620 actual=6362620
+[PASS] gold = silver: tổng tiền: expected=1144392944759.77 actual=1144392944759.77
+[PASS] gold = silver: số gian lận: expected=8213 actual=8213
+[PASS] gold: tổng tiền = config: expected=1144392944759.77 actual=1144392944759.77
+[PASS] gold: số gian lận = config: expected=8213 actual=8213
+
+=== RERUN & SERVING ===
+[PASS] rerun: silver hai lần build giống hệt: expected=True actual=True
+[PASS] rerun: gold hai lần build giống hệt: expected=True actual=True
+[PASS] rerun: rejects hai lần build giống hệt: expected=True actual=True
+[PASS] gold = tính lại bằng Python thuần (152 nhóm x 4 KPI): expected=True actual=True
+[PASS] gold = output CP3 đã lưu (số dòng so, số ô khác): expected=(50, 0) actual=(50, 0)
+[PASS] serving risk_by_type: có kết quả: expected=True actual=True
+[PASS] serving risk_by_type: khớp Silver: expected=True actual=True
+[PASS] serving top_fraud_days: có kết quả: expected=True actual=True
+[PASS] serving top_fraud_days: khớp Silver: expected=True actual=True
+[PASS] bronze: SHA-256 sau khi chạy không đổi: expected=16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b actual=16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b
+
+OVERALL: PASS (38 checks) -> evidence/checkpoint5/20261216T161143Z_724c6696
+SUCCESS: The process with PID 31120 (child process of PID 28208) has been terminated.
+SUCCESS: The process with PID 28208 (child process of PID 28064) has been terminated.
+SUCCESS: The process with PID 28064 (child process of PID 2132) has been terminated.
+exit code: 0

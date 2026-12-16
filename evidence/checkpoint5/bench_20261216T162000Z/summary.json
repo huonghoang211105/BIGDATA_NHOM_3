@@ -1,0 +1,167 @@
+{
+  "source_build": "20261216T161143Z_724c6696",
+  "day_filter": 17,
+  "rounds": 9,
+  "storage": {
+    "csv": {
+      "bytes": 548948596,
+      "files": 8,
+      "min_file_bytes": 68605466,
+      "max_file_bytes": 68630611,
+      "saving_vs_csv_pct": 0.0
+    },
+    "parquet": {
+      "bytes": 275624026,
+      "files": 8,
+      "min_file_bytes": 34442472,
+      "max_file_bytes": 34464077,
+      "saving_vs_csv_pct": 49.79
+    },
+    "parquet_by_day": {
+      "bytes": 254732334,
+      "files": 31,
+      "min_file_bytes": 13943,
+      "max_file_bytes": 22575581,
+      "saving_vs_csv_pct": 53.6
+    }
+  },
+  "queries": {
+    "one_day": {
+      "csv": {
+        "median_s": 1.3465,
+        "min_s": 1.1572,
+        "max_s": 3.6891,
+        "runs_s": [
+          1.3801,
+          1.3465,
+          1.3583,
+          1.2826,
+          1.3226,
+          1.1572,
+          1.1914,
+          3.6891,
+          3.4492
+        ],
+        "input_mb_per_run": 528.399,
+        "input_rows_per_run": 425766,
+        "speedup_vs_csv": 1.0
+      },
+      "parquet": {
+        "median_s": 0.2548,
+        "min_s": 0.2189,
+        "max_s": 0.5472,
+        "runs_s": [
+          0.2819,
+          0.2574,
+          0.2548,
+          0.2189,
+          0.2358,
+          0.2404,
+          0.2243,
+          0.5472,
+          0.4653
+        ],
+        "input_mb_per_run": 12.769,
+        "input_rows_per_run": 1562620,
+        "speedup_vs_csv": 5.28
+      },
+      "parquet_by_day": {
+        "median_s": 0.2461,
+        "min_s": 0.2257,
+        "max_s": 0.6745,
+        "runs_s": [
+          0.2461,
+          0.2329,
+          0.2988,
+          0.2278,
+          0.2425,
+          0.2257,
+          0.5053,
+          0.6349,
+          0.6745
+        ],
+        "input_mb_per_run": 2.652,
+        "input_rows_per_run": 425766,
+        "speedup_vs_csv": 5.47
+      }
+    },
+    "all_days": {
+      "csv": {
+        "median_s": 6.2373,
+        "min_s": 6.1309,
+        "max_s": 6.4311,
+        "runs_s": [
+          6.2373,
+          6.4311,
+          6.1309,
+          6.2186,
+          6.2943,
+          6.3287,
+          6.4028,
+          6.1734,
+          6.21
+        ],
+        "input_mb_per_run": 528.399,
+        "input_rows_per_run": 6362620,
+        "speedup_vs_csv": 1.0
+      },
+      "parquet": {
+        "median_s": 2.4331,
+        "min_s": 2.2459,
+        "max_s": 2.5524,
+        "runs_s": [
+          2.3161,
+          2.3555,
+          2.4331,
+          2.5524,
+          2.5226,
+          2.3957,
+          2.5398,
+          2.2459,
+          2.519
+        ],
+        "input_mb_per_run": 39.988,
+        "input_rows_per_run": 6362620,
+        "speedup_vs_csv": 2.56
+      },
+      "parquet_by_day": {
+        "median_s": 1.7949,
+        "min_s": 1.6587,
+        "max_s": 1.9342,
+        "runs_s": [
+          1.8041,
+          1.7347,
+          1.7505,
+          1.7949,
+          1.8087,
+          1.6587,
+          1.8097,
+          1.9342,
+          1.7786
+        ],
+        "input_mb_per_run": 40.018,
+        "input_rows_per_run": 6362620,
+        "speedup_vs_csv": 3.48
+      }
+    }
+  },
+  "codec": {
+    "csv": "none",
+    "parquet": "snappy",
+    "parquet_by_day": "snappy"
+  },
+  "environment": {
+    "git_commit": "51e8fc74db579e4f667e57ba61f0e3747ac95201",
+    "git_dirty": true,
+    "spark": "3.5.9",
+    "python": "3.11.9",
+    "java": "17.0.21.1",
+    "os": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "master": "local[*]",
+    "driver_memory": "4g",
+    "shuffle_partitions": "200",
+    "aqe": "true"
+  },
+  "limits": "Local mode, 1 máy, OS cache ấm và không được xóa. CSV và Parquet khác cả định dạng lẫn codec; parquet_by_day còn khác số file và thứ tự dòng."
+}
