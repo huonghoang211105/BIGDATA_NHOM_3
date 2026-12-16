@@ -1,3 +1,3 @@
-# Big Data Nhóm 3 - Dependencies Checkpoint 2
-# Ghim đúng version đang cài (pip show pyspark) để môi trường tái tạo được.
+# Big Data Nhom 3 - dependencies
+# Giu file nay thuan ASCII: pip tren Windows doc theo cp1252, chu co dau lam pip install bi loi.
 pyspark==3.5.9

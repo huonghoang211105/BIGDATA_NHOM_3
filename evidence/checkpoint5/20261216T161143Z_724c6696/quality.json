@@ -1,0 +1,307 @@
+{
+  "overall": "PASS",
+  "checks_total": 38,
+  "bronze": {
+    "path": "data/raw/paysim/ingest_date=2026-12-16/run_20261216T155609Z_e5844d19/paysim_data.csv",
+    "raw_run_id": "20261216T155609Z_e5844d19",
+    "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+    "bytes": 493534783
+  },
+  "builds": [
+    {
+      "build_id": "20261216T161143Z_724c6696",
+      "seconds_write": 53.868,
+      "input": 6362620,
+      "accepted": 6362620,
+      "rejected": 0,
+      "gold_rows": 152,
+      "total_amount": "1144392944759.77",
+      "fraud_count": 8213,
+      "fraud_amount": "12056415427.84",
+      "silver_disk": {
+        "bytes": 254732334,
+        "files": 31,
+        "min_file_bytes": 13943,
+        "max_file_bytes": 22575581
+      },
+      "gold_disk": {
+        "bytes": 7968,
+        "files": 1,
+        "min_file_bytes": 7968,
+        "max_file_bytes": 7968
+      }
+    },
+    {
+      "build_id": "20261216T161254Z_610d66e1",
+      "seconds_write": 29.814,
+      "input": 6362620,
+      "accepted": 6362620,
+      "rejected": 0,
+      "gold_rows": 152,
+      "total_amount": "1144392944759.77",
+      "fraud_count": 8213,
+      "fraud_amount": "12056415427.84",
+      "silver_disk": {
+        "bytes": 254732334,
+        "files": 31,
+        "min_file_bytes": 13943,
+        "max_file_bytes": 22575581
+      },
+      "gold_disk": {
+        "bytes": 7968,
+        "files": 1,
+        "min_file_bytes": 7968,
+        "max_file_bytes": 7968
+      }
+    }
+  ],
+  "environment": {
+    "git_commit": "51e8fc74db579e4f667e57ba61f0e3747ac95201",
+    "git_dirty": true,
+    "spark": "3.5.9",
+    "python": "3.11.9",
+    "java": "17.0.21.1",
+    "os": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "master": "local[*]",
+    "driver_memory": "4g",
+    "shuffle_partitions": "200",
+    "aqe": "true"
+  },
+  "checks": [
+    {
+      "check": "bronze: manifest SUCCESS",
+      "expected": "SUCCESS",
+      "actual": "SUCCESS",
+      "status": "PASS"
+    },
+    {
+      "check": "bronze: SHA-256 trước khi chạy",
+      "expected": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+      "actual": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+      "status": "PASS"
+    },
+    {
+      "check": "dimension: khóa type duy nhất",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "check": "bronze: số dòng = config",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "input = accepted + rejected",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "silver: tổng số null",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "silver: khóa (step,nameOrig,nameDest) duy nhất",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: grain (day_index,type) duy nhất",
+      "expected": 152,
+      "actual": 152,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số dòng thiếu tên loại",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số nhóm = config",
+      "expected": 152,
+      "actual": 152,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: số giao dịch",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: tổng tiền",
+      "expected": "1144392944759.77",
+      "actual": "1144392944759.77",
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: số gian lận",
+      "expected": 8213,
+      "actual": 8213,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: tổng tiền = config",
+      "expected": "1144392944759.77",
+      "actual": "1144392944759.77",
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số gian lận = config",
+      "expected": 8213,
+      "actual": 8213,
+      "status": "PASS"
+    },
+    {
+      "check": "dimension: khóa type duy nhất",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "check": "bronze: số dòng = config",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "input = accepted + rejected",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "silver: tổng số null",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "silver: khóa (step,nameOrig,nameDest) duy nhất",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: grain (day_index,type) duy nhất",
+      "expected": 152,
+      "actual": 152,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số dòng thiếu tên loại",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số nhóm = config",
+      "expected": 152,
+      "actual": 152,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: số giao dịch",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: tổng tiền",
+      "expected": "1144392944759.77",
+      "actual": "1144392944759.77",
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: số gian lận",
+      "expected": 8213,
+      "actual": 8213,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: tổng tiền = config",
+      "expected": "1144392944759.77",
+      "actual": "1144392944759.77",
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số gian lận = config",
+      "expected": 8213,
+      "actual": 8213,
+      "status": "PASS"
+    },
+    {
+      "check": "rerun: silver hai lần build giống hệt",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "rerun: gold hai lần build giống hệt",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "rerun: rejects hai lần build giống hệt",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = tính lại bằng Python thuần (152 nhóm x 4 KPI)",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = output CP3 đã lưu (số dòng so, số ô khác)",
+      "expected": [
+        50,
+        0
+      ],
+      "actual": [
+        50,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "serving risk_by_type: có kết quả",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "serving risk_by_type: khớp Silver",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "serving top_fraud_days: có kết quả",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "serving top_fraud_days: khớp Silver",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "bronze: SHA-256 sau khi chạy không đổi",
+      "expected": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+      "actual": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+      "status": "PASS"
+    }
+  ]
+}

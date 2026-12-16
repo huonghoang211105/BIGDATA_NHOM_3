@@ -1,0 +1,16 @@
+$ python tests/test_storage.py
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[PASS] input = accepted + rejected: expected=(14, 5, 9) actual=(14, 5, 9)
+[PASS] lý do reject: expected=['bad_flag', 'blank_text', 'duplicate_key', 'duplicate_key', 'negative_amount', 'null_value', 'null_value', 'step_below_1', 'unknown_type'] actual=['bad_flag', 'blank_text', 'duplicate_key', 'duplicate_key', 'negative_amount', 'null_value', 'null_value', 'step_below_1', 'unknown_type']
+[PASS] giữ amount = 0: expected=1 actual=1
+[PASS] step 24 -> ngày 1 giờ 23; step 25 -> ngày 2 giờ 0: expected=((1, 23), (2, 0)) actual=((1, 23), (2, 0))
+[PASS] KPI gold tính tay: expected={(1, 'TRANSFER'): (4, Decimal('31.50'), 2, Decimal('10.50'), Decimal('50')), (2, 'TRANSFER'): (1, Decimal('10.50'), 0, Decimal('0'), Decimal('0'))} actual={(1, 'TRANSFER'): (4, Decimal('31.50'), 2, Decimal('10.50'), 50.0), (2, 'TRANSFER'): (1, Decimal('10.50'), 0, Decimal('0.00'), 0.0)}
+[PASS] same_rows phát hiện dòng bị nhân đôi: expected=False actual=False
+RESULT: PASS
+SUCCESS: The process with PID 2488 (child process of PID 30612) has been terminated.
+SUCCESS: The process with PID 30612 (child process of PID 26976) has been terminated.
+SUCCESS: The process with PID 26976 (child process of PID 10140) has been terminated.
+exit code: 0

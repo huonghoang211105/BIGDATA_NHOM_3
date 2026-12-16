@@ -1,0 +1,58 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [4]: [type#369, amount#370, isFraud#377, day_index#380]
+Batched: false
+Location: InMemoryFileIndex [file:/D:/HOC/NAM 4/nam 4/Tai lieu gui SV/Tai lieu gui SV/code/big_data/BIGDATA_NHOM_3/output/storage/bench_20261216T162000Z/csv]
+PushedFilters: [IsNotNull(day_index), EqualTo(day_index,17)]
+ReadSchema: struct<type:string,amount:decimal(20,2),isFraud:int,day_index:int>
+
+(2) Filter
+Input [4]: [type#369, amount#370, isFraud#377, day_index#380]
+Condition : (isnotnull(day_index#380) AND (day_index#380 = 17))
+
+(3) Project
+Output [3]: [type#369, amount#370, isFraud#377]
+Input [4]: [type#369, amount#370, isFraud#377, day_index#380]
+
+(4) HashAggregate
+Input [3]: [type#369, amount#370, isFraud#377]
+Keys [1]: [type#369]
+Functions [3]: [partial_count(1), partial_sum(amount#370), partial_sum(isFraud#377)]
+Aggregate Attributes [4]: [count#418L, sum#419, isEmpty#420, sum#421L]
+Results [5]: [type#369, count#422L, sum#423, isEmpty#424, sum#425L]
+
+(5) Exchange
+Input [5]: [type#369, count#422L, sum#423, isEmpty#424, sum#425L]
+Arguments: hashpartitioning(type#369, 200), ENSURE_REQUIREMENTS, [plan_id=1025]
+
+(6) HashAggregate
+Input [5]: [type#369, count#422L, sum#423, isEmpty#424, sum#425L]
+Keys [1]: [type#369]
+Functions [3]: [count(1), sum(amount#370), sum(isFraud#377)]
+Aggregate Attributes [3]: [count(1)#408L, sum(amount#370)#410, sum(isFraud#377)#412L]
+Results [4]: [type#369, count(1)#408L AS txn_count#409L, sum(amount#370)#410 AS total_amount#411, sum(isFraud#377)#412L AS fraud_count#413L]
+
+(7) Exchange
+Input [4]: [type#369, txn_count#409L, total_amount#411, fraud_count#413L]
+Arguments: rangepartitioning(type#369 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=1028]
+
+(8) Sort
+Input [4]: [type#369, txn_count#409L, total_amount#411, fraud_count#413L]
+Arguments: [type#369 ASC NULLS FIRST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [4]: [type#369, txn_count#409L, total_amount#411, fraud_count#413L]
+Arguments: isFinalPlan=false
+
+

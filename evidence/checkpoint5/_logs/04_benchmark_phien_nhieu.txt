@@ -1,0 +1,48 @@
+$ python src/storage_benchmark.py
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Dữ liệu logic của CSV và Parquet giống hệt Silver: PASS
+{'query': 'one_day', 'format': 'csv', 'round': 1, 'order_in_round': 1, 'seconds': 3.3316, 'bytes': 548948596, 'files': 8}
+{'query': 'one_day', 'format': 'parquet', 'round': 1, 'order_in_round': 2, 'seconds': 0.604, 'bytes': 275624026, 'files': 8}
+{'query': 'one_day', 'format': 'parquet_by_day', 'round': 1, 'order_in_round': 3, 'seconds': 0.642, 'bytes': 254732334, 'files': 31}
+{'query': 'one_day', 'format': 'parquet', 'round': 2, 'order_in_round': 1, 'seconds': 0.5899, 'bytes': 275624026, 'files': 8}
+{'query': 'one_day', 'format': 'parquet_by_day', 'round': 2, 'order_in_round': 2, 'seconds': 0.6515, 'bytes': 254732334, 'files': 31}
+{'query': 'one_day', 'format': 'csv', 'round': 2, 'order_in_round': 3, 'seconds': 3.2839, 'bytes': 548948596, 'files': 8}
+{'query': 'one_day', 'format': 'parquet_by_day', 'round': 3, 'order_in_round': 1, 'seconds': 0.8102, 'bytes': 254732334, 'files': 31}
+{'query': 'one_day', 'format': 'csv', 'round': 3, 'order_in_round': 2, 'seconds': 3.0508, 'bytes': 548948596, 'files': 8}
+{'query': 'one_day', 'format': 'parquet', 'round': 3, 'order_in_round': 3, 'seconds': 0.6176, 'bytes': 275624026, 'files': 8}
+{'query': 'one_day', 'format': 'csv', 'round': 4, 'order_in_round': 1, 'seconds': 3.0371, 'bytes': 548948596, 'files': 8}
+{'query': 'one_day', 'format': 'parquet', 'round': 4, 'order_in_round': 2, 'seconds': 0.5537, 'bytes': 275624026, 'files': 8}
+{'query': 'one_day', 'format': 'parquet_by_day', 'round': 4, 'order_in_round': 3, 'seconds': 0.572, 'bytes': 254732334, 'files': 31}
+{'query': 'one_day', 'format': 'parquet', 'round': 5, 'order_in_round': 1, 'seconds': 0.5057, 'bytes': 275624026, 'files': 8}
+{'query': 'one_day', 'format': 'parquet_by_day', 'round': 5, 'order_in_round': 2, 'seconds': 0.6728, 'bytes': 254732334, 'files': 31}
+{'query': 'one_day', 'format': 'csv', 'round': 5, 'order_in_round': 3, 'seconds': 3.0856, 'bytes': 548948596, 'files': 8}
+{'query': 'all_days', 'format': 'csv', 'round': 1, 'order_in_round': 1, 'seconds': 5.238, 'bytes': 548948596, 'files': 8}
+{'query': 'all_days', 'format': 'parquet', 'round': 1, 'order_in_round': 2, 'seconds': 1.6405, 'bytes': 275624026, 'files': 8}
+{'query': 'all_days', 'format': 'parquet_by_day', 'round': 1, 'order_in_round': 3, 'seconds': 0.9762, 'bytes': 254732334, 'files': 31}
+{'query': 'all_days', 'format': 'parquet', 'round': 2, 'order_in_round': 1, 'seconds': 1.6247, 'bytes': 275624026, 'files': 8}
+{'query': 'all_days', 'format': 'parquet_by_day', 'round': 2, 'order_in_round': 2, 'seconds': 1.0473, 'bytes': 254732334, 'files': 31}
+{'query': 'all_days', 'format': 'csv', 'round': 2, 'order_in_round': 3, 'seconds': 5.1856, 'bytes': 548948596, 'files': 8}
+{'query': 'all_days', 'format': 'parquet_by_day', 'round': 3, 'order_in_round': 1, 'seconds': 1.8737, 'bytes': 254732334, 'files': 31}
+{'query': 'all_days', 'format': 'csv', 'round': 3, 'order_in_round': 2, 'seconds': 2.6401, 'bytes': 548948596, 'files': 8}
+{'query': 'all_days', 'format': 'parquet', 'round': 3, 'order_in_round': 3, 'seconds': 1.5529, 'bytes': 275624026, 'files': 8}
+{'query': 'all_days', 'format': 'csv', 'round': 4, 'order_in_round': 1, 'seconds': 2.4668, 'bytes': 548948596, 'files': 8}
+{'query': 'all_days', 'format': 'parquet', 'round': 4, 'order_in_round': 2, 'seconds': 1.613, 'bytes': 275624026, 'files': 8}
+{'query': 'all_days', 'format': 'parquet_by_day', 'round': 4, 'order_in_round': 3, 'seconds': 0.9455, 'bytes': 254732334, 'files': 31}
+{'query': 'all_days', 'format': 'parquet', 'round': 5, 'order_in_round': 1, 'seconds': 1.3973, 'bytes': 275624026, 'files': 8}
+{'query': 'all_days', 'format': 'parquet_by_day', 'round': 5, 'order_in_round': 2, 'seconds': 0.907, 'bytes': 254732334, 'files': 31}
+{'query': 'all_days', 'format': 'csv', 'round': 5, 'order_in_round': 3, 'seconds': 2.7112, 'bytes': 548948596, 'files': 8}
+one_day csv {'median_s': 3.0856, 'min_s': 3.0371, 'max_s': 3.3316, 'runs_s': [3.3316, 3.2839, 3.0508, 3.0371, 3.0856], 'input_mb_per_run': 528.399, 'input_rows_per_run': 425766, 'speedup_vs_csv': 1.0}
+one_day parquet {'median_s': 0.5899, 'min_s': 0.5057, 'max_s': 0.6176, 'runs_s': [0.604, 0.5899, 0.6176, 0.5537, 0.5057], 'input_mb_per_run': 12.769, 'input_rows_per_run': 1562620, 'speedup_vs_csv': 5.23}
+one_day parquet_by_day {'median_s': 0.6515, 'min_s': 0.572, 'max_s': 0.8102, 'runs_s': [0.642, 0.6515, 0.8102, 0.572, 0.6728], 'input_mb_per_run': 2.652, 'input_rows_per_run': 425766, 'speedup_vs_csv': 4.74}
+all_days csv {'median_s': 2.7112, 'min_s': 2.4668, 'max_s': 5.238, 'runs_s': [5.238, 5.1856, 2.6401, 2.4668, 2.7112], 'input_mb_per_run': 528.399, 'input_rows_per_run': 6362620, 'speedup_vs_csv': 1.0}
+all_days parquet {'median_s': 1.613, 'min_s': 1.3973, 'max_s': 1.6405, 'runs_s': [1.6405, 1.6247, 1.5529, 1.613, 1.3973], 'input_mb_per_run': 39.988, 'input_rows_per_run': 6362620, 'speedup_vs_csv': 1.68}
+all_days parquet_by_day {'median_s': 0.9762, 'min_s': 0.907, 'max_s': 1.8737, 'runs_s': [0.9762, 1.0473, 1.8737, 0.9455, 0.907], 'input_mb_per_run': 40.018, 'input_rows_per_run': 6362620, 'speedup_vs_csv': 2.78}
+{'csv': {'bytes': 548948596, 'files': 8, 'min_file_bytes': 68605466, 'max_file_bytes': 68630611, 'saving_vs_csv_pct': 0.0}, 'parquet': {'bytes': 275624026, 'files': 8, 'min_file_bytes': 34442472, 'max_file_bytes': 34464077, 'saving_vs_csv_pct': 49.79}, 'parquet_by_day': {'bytes': 254732334, 'files': 31, 'min_file_bytes': 13943, 'max_file_bytes': 22575581, 'saving_vs_csv_pct': 53.6}} 
+-> evidence/checkpoint5/bench_20261216T161507Z
+SUCCESS: The process with PID 31620 (child process of PID 8764) has been terminated.
+SUCCESS: The process with PID 8764 (child process of PID 31636) has been terminated.
+SUCCESS: The process with PID 31636 (child process of PID 31308) has been terminated.
+exit code: 0

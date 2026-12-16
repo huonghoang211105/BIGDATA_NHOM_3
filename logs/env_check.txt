@@ -1,27 +1,27 @@
 ============================================================
 KIEM TRA MOI TRUONG (OS -> JAVA -> PYTHON -> PYSPARK)
-Thoi gian kiem tra: 2026-11-12T17:50:00.252601+00:00
+Thoi gian kiem tra: 2026-12-16T15:55:46.189069+00:00
 ============================================================
-[1] He dieu hanh : Windows 11 (AMD64)
-[2] Java Version : openjdk version "17.0.20.1" 2026-08-18
-    java tren PATH: C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot\bin\java.EXE
-    JAVA_HOME     : C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot\
+[1] He dieu hanh : Windows 10 (AMD64)
+[2] Java Version : openjdk version "17.0.21.1" 2026-11-17
+    java tren PATH: D:\bigdata_tools\jdk-17.0.21.1+2\bin\java.EXE
+    JAVA_HOME     : D:\bigdata_tools\jdk-17.0.21.1+2
     HADOOP_HOME   : D:\hadoop
     winutils.exe  : CO
-[3] Python Version: 3.12.10
-    Python path   : C:\Users\HP\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+[3] Python Version: 3.11.9
+    Python path   : D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe
 [4] PySpark Version: 3.5.9 (requirements.txt ghim: 3.5.9)
 
 ============================================================
 SMOKE TEST SPARK JOB
 ============================================================
 [5] Khoi tao SparkSession voi Master: 'local[*]'...
-    PYSPARK_PYTHON = PYSPARK_DRIVER_PYTHON = C:\Users\HP\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+    PYSPARK_PYTHON = PYSPARK_DRIVER_PYTHON = D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe
     - Spark Version: 3.5.9
     - App Name: env-check
     - Master  : local[*]
 [6] Thuc hien phep tinh phan tan tren DataFrame 1,000,000 dong...
-    - So partition: 8
+    - So partition: 16
     - Count : 1,000,000 dong [THANH CONG]
     - Filter (chan): 500,000 dong [THANH CONG]
 [7] Smoke test Python worker (RDD parallelize -> map -> sum)...

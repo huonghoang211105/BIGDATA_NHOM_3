@@ -1,0 +1,20 @@
+$ python src/serve.py --day 17
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Gold: output/storage/20261216T161143Z_724c6696/gold | snapshot 16910f90577b
++--------+------------+---------+--------------+-----------+------------+--------------+
+|type    |type_name_vi|txn_count|total_amount  |fraud_count|fraud_amount|fraud_rate_pct|
++--------+------------+---------+--------------+-----------+------------+--------------+
+|TRANSFER|Chuyển tiền |35618    |29536703239.48|160        |320910321.62|0.449211      |
+|CASH_OUT|Rút tiền    |152162   |26218755453.93|160        |316018128.53|0.105151      |
+|PAYMENT |Thanh toán  |141614   |2298056690.98 |0          |0.00        |0.0           |
+|CASH_IN |Nạp tiền    |93494    |16180255844.05|0          |0.00        |0.0           |
+|DEBIT   |Ghi nợ      |2878     |16362774.36   |0          |0.00        |0.0           |
++--------+------------+---------+--------------+-----------+------------+--------------+
+
+SUCCESS: The process with PID 24444 (child process of PID 3264) has been terminated.
+SUCCESS: The process with PID 3264 (child process of PID 28360) has been terminated.
+SUCCESS: The process with PID 28360 (child process of PID 26884) has been terminated.
+exit code: 0

@@ -1,0 +1,11 @@
+$ python src/verify_manifest.py
+Đang kiểm tra file: data/raw/paysim/ingest_date=2026-12-16/run_20261216T155609Z_e5844d19/paysim_data.csv
+==================================================
+Run ID    : 20261216T155609Z_e5844d19
+File      : data/raw/paysim/ingest_date=2026-12-16/run_20261216T155609Z_e5844d19/paysim_data.csv
+Dung lượng: 493,534,783 bytes [KHỚP]
+SHA-256   : 16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b [KHỚP]
+Log file  : logs/ingest_20261216T155609Z_e5844d19.txt [TỒN TẠI]
+XÁC THỰC MANIFEST: PASS
+==================================================
+exit code: 0

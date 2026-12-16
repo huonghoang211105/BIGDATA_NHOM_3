@@ -16,7 +16,7 @@
 
 ```text
 BIGDATA_NHOM_3/
-├── README.md                           # Tài liệu tổng thể hướng dẫn đồ án (CP2, CP3 & CP4)
+├── README.md                           # Tài liệu tổng thể hướng dẫn đồ án (CP2 → CP5)
 ├── requirements.txt                    # Thư viện phụ thuộc (pyspark==3.5.9, ghim cứng)
 ├── .gitignore                          # Cấu hình loại trừ raw lớn, venv, output
 │
@@ -99,12 +99,19 @@ BIGDATA_NHOM_3/
 │   ├── stage_metrics.py                # [CP4] Đọc Spark event log → stage/job/phase metrics + plan AQE cuối
 │   ├── benchmark.py                    # [CP4] Chạy pipeline N lần theo git tag (worktree), --pair xen kẽ, ghi benchmark.csv
 │   ├── check_correctness.py            # [CP4] Cổng correctness của một session → evidence/checkpoint4/<session>/correctness.json
+│   ├── storage_common.py               # [CP5] Quy tắc Silver, công thức Gold, SparkSession dùng chung
+│   ├── storage_pipeline.py             # [CP5] Bronze → Silver → Gold → Serving, quality gate, build 2 lần
+│   ├── storage_benchmark.py            # [CP5] So CSV / Parquet / Parquet theo ngày
+│   ├── serve.py                        # [CP5] Demo truy vấn trên Gold
+│   ├── run_checkpoint5.py              # [CP5] Chạy toàn bộ CP5, lưu log
 │   └── make_figures.py                 # [CP4] Hình báo cáo (reports/figures/*.png) từ benchmark.csv + stage metrics
 │
 ├── tests/
 │   ├── test_dup_check.py               # [CP4] Kiểm trùng mới (hash-prefilter) == cách cũ, kể cả va chạm hash
+│   ├── test_storage.py                 # [CP5] Dữ liệu bẩn: 9 dòng lỗi bị loại đúng lý do, KPI tính tay
 │   └── check_ast_unchanged.py          # [CP4] Chứng minh commit chỉ đổi comment/docstring (so AST)
 │
+├── sql/                                # [CP5] Truy vấn serving: risk_by_type.sql, top_fraud_days.sql
 ├── benchmark.csv                       # [CP4] Mọi run benchmark (session phase1, exp1)
 ├── experiment-log.md                   # [CP4] Baseline → evidence → hypothesis → change → before/after → decision
 │
@@ -501,3 +508,58 @@ $env:SPARK_HOME = (python -c "import pyspark,os;print(os.path.dirname(pyspark.__
 $env:SPARK_HISTORY_OPTS = "-Dspark.history.fs.logDirectory=file:///D:/BIGDATA_NHOM_3/logs/spark-events"
 & "$env:SPARK_HOME\bin\spark-class.cmd" org.apache.spark.deploy.history.HistoryServer   # rồi mở http://localhost:18080
 ```
+
+---
+
+## 9. Checkpoint 5 — Storage & Serving
+
+Bronze (CSV gốc) → Silver (Parquet sạch, chia theo `day_index`) → Gold (`daily_type`, 152 dòng) → Serving (Spark SQL).
+Báo cáo: [`reports/checkpoint5.md`](reports/checkpoint5.md). Slide: `reports/BigData_DoAn5_Checkpoint5_Report_Nhom3.pptx`.
+Evidence: [`evidence/checkpoint5/`](evidence/checkpoint5/).
+
+### 9.1. Chạy
+
+Cần Java 17, winutils (Windows) và file `data/raw/paysim_data.csv` như mục 3.2. Python 3.11 và 3.12 đều chạy được.
+Đã chạy với Temurin 17.0.21.1 và winutils Hadoop 3.3.6. Các script CP5 tự tìm `D:\hadoop` và
+`D:\bigdata_tools\jdk-17*`; script CP2–CP4 (kể cả ingest) thì cần đặt `JAVA_HOME`, `HADOOP_HOME` trước.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+
+$env:JAVA_HOME   = (Get-Item "D:\bigdata_tools\jdk-17*").FullName   # sửa theo máy bạn
+$env:HADOOP_HOME = "D:\hadoop"
+$env:PATH        = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
+
+python src/ingest_paysim.py --source data/raw/paysim_data.csv   # Bronze, chỉ cần một lần trên mỗi máy
+python src/run_checkpoint5.py                                   # toàn bộ CP5, lưu log vào evidence/checkpoint5/_logs/
+```
+
+Từng phần và demo:
+
+```powershell
+python tests/test_storage.py        # quy tắc loại dòng lỗi
+python src/storage_pipeline.py      # build Silver + Gold hai lần, quality gate, serving
+python src/storage_benchmark.py     # CSV và Parquet, 9 vòng đo
+python src/serve.py --day 17        # DEMO: rủi ro theo loại giao dịch trong một ngày
+python src/serve.py --top-days      # DEMO: 5 ngày thiệt hại nhiều nhất
+python reports/build_checkpoint5_pptx.py   # dựng lại slide từ evidence, cần python-pptx
+```
+
+Mỗi lần build ghi vào `output/storage/<build_id>/` mới, khoảng 255 MB một bản. `latest.json` trỏ tới bản PASS mới nhất.
+Có thể xóa tay các bản cũ mà `latest.json` không trỏ tới.
+
+### 9.2. Kết quả chính
+
+| | CSV | Parquet phẳng | Parquet theo ngày |
+|---|---:|---:|---:|
+| Dung lượng | 548,9 MB | 275,6 MB | **254,7 MB** (−53,6%) |
+| Truy vấn 1 ngày, median | 1,35 s | 0,25 s | 0,25 s |
+| Truy vấn 31 ngày, median | 6,24 s | 2,43 s | 1,79 s |
+| MiB đọc cho 1 ngày | 528,4 | 12,8 | **2,7** |
+
+Kiểm tra: 38/38 PASS, hai lần build giống hệt. Giới hạn của phép đo: xem báo cáo mục D.
+
+**Lưu ý lineage:** CP5 ingest lại cùng snapshot trên máy khác, nên `metadata/manifest.json` nay trỏ tới raw run
+`20261216T155609Z_e5844d19`. Số liệu CP3 và CP4 ở các mục trên thuộc raw run `20261112T175026Z_822219b0`. Hai bản cùng SHA-256.

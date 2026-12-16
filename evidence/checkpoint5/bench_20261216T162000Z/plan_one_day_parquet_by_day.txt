@@ -1,0 +1,53 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [type#625, amount#626, isFraud#633, day_index#636]
+Batched: true
+Location: InMemoryFileIndex [file:/D:/HOC/NAM 4/nam 4/Tai lieu gui SV/Tai lieu gui SV/code/big_data/BIGDATA_NHOM_3/output/storage/20261216T161143Z_724c6696/silver]
+PartitionFilters: [isnotnull(day_index#636), (day_index#636 = 17)]
+ReadSchema: struct<type:string,amount:decimal(20,2),isFraud:int>
+
+(2) Project
+Output [3]: [type#625, amount#626, isFraud#633]
+Input [4]: [type#625, amount#626, isFraud#633, day_index#636]
+
+(3) HashAggregate
+Input [3]: [type#625, amount#626, isFraud#633]
+Keys [1]: [type#625]
+Functions [3]: [partial_count(1), partial_sum(amount#626), partial_sum(isFraud#633)]
+Aggregate Attributes [4]: [count#674L, sum#675, isEmpty#676, sum#677L]
+Results [5]: [type#625, count#678L, sum#679, isEmpty#680, sum#681L]
+
+(4) Exchange
+Input [5]: [type#625, count#678L, sum#679, isEmpty#680, sum#681L]
+Arguments: hashpartitioning(type#625, 200), ENSURE_REQUIREMENTS, [plan_id=1261]
+
+(5) HashAggregate
+Input [5]: [type#625, count#678L, sum#679, isEmpty#680, sum#681L]
+Keys [1]: [type#625]
+Functions [3]: [count(1), sum(amount#626), sum(isFraud#633)]
+Aggregate Attributes [3]: [count(1)#664L, sum(amount#626)#666, sum(isFraud#633)#668L]
+Results [4]: [type#625, count(1)#664L AS txn_count#665L, sum(amount#626)#666 AS total_amount#667, sum(isFraud#633)#668L AS fraud_count#669L]
+
+(6) Exchange
+Input [4]: [type#625, txn_count#665L, total_amount#667, fraud_count#669L]
+Arguments: rangepartitioning(type#625 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=1264]
+
+(7) Sort
+Input [4]: [type#625, txn_count#665L, total_amount#667, fraud_count#669L]
+Arguments: [type#625 ASC NULLS FIRST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [4]: [type#625, txn_count#665L, total_amount#667, fraud_count#669L]
+Arguments: isFinalPlan=false
+
+
