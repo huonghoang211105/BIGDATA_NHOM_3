@@ -261,6 +261,16 @@ def write_manifest(manifest_path, manifest_data):
             temp_path.unlink()
 
 
+def repoint_manifest(dup, logger):
+    """Khi bỏ qua bản trùng: con trỏ trung tâm phải trỏ đúng snapshot vừa yêu cầu (vd nạp A, B rồi lại A)."""
+    if CENTRAL_MANIFEST.is_file():
+        with CENTRAL_MANIFEST.open(encoding="utf-8") as f:
+            if json.load(f).get("sha256") == dup["sha256"]:
+                return
+    write_manifest(CENTRAL_MANIFEST, {**dup, "run_manifest": f"{dup['run_dir']}/manifest.json"})
+    logger.info(f"Đã cập nhật con trỏ: {to_repo_rel(CENTRAL_MANIFEST)}")
+
+
 def find_default_source():
     """Tự động tìm kiếm file PaySim có sẵn trong repo hoặc Kaggle."""
     candidates = [
@@ -524,6 +534,7 @@ def ingest(
                     )
                     logger.info(f"SKIPPED_DUPLICATE: trùng snapshot với run {dup['run_id']}")
                     logger.info(f"Raw hiện có: {dup['destination']} (không copy, không tạo thư mục mới)")
+                    repoint_manifest(dup, logger)
                     return record
 
         destination_dir.mkdir(parents=True, exist_ok=False)
@@ -546,6 +557,7 @@ def ingest(
                 record.pop("planned_destination")
                 record.update(status="SKIPPED_DUPLICATE", destination=dup["destination"], duplicate_of=dup["run_id"])
                 logger.info(f"SKIPPED_DUPLICATE: trùng snapshot với run {dup['run_id']}")
+                repoint_manifest(dup, logger)
                 return record
 
         temp_destination.replace(destination_path)
@@ -595,7 +607,7 @@ def ingest(
         record.pop("planned_destination")
         record.update(status="SUCCESS", destination=published_rel)
         logger.info(f"Đã lưu Manifest run: {to_repo_rel(manifest_run)}")
-        logger.info("Đã cập nhật con trỏ: metadata/manifest.json")
+        logger.info(f"Đã cập nhật con trỏ: {to_repo_rel(CENTRAL_MANIFEST)}")
         logger.info(f"INGESTION SUCCESS: {record['destination']}")
         return record
 
@@ -633,6 +645,21 @@ def parse_args():
         help="Thư mục gốc lưu trữ raw data, tương đối so với gốc repo (mặc định: data/raw).",
     )
     parser.add_argument(
+        "--metadata-dir",
+        default="metadata",
+        help="Nơi ghi manifest.json và ingest_history.jsonl (mặc định: metadata). Test CP6 trỏ sang sandbox.",
+    )
+    parser.add_argument(
+        "--source-meta",
+        default="metadata/source.json",
+        help="File chứa snapshot_sha256 kỳ vọng (mặc định: metadata/source.json).",
+    )
+    parser.add_argument(
+        "--log-dir",
+        default="logs",
+        help="Thư mục log của lần ingest (mặc định: logs).",
+    )
+    parser.add_argument(
         "--with-spark",
         dest="with_spark",
         action="store_true",
@@ -664,7 +691,11 @@ def parse_args():
 
 
 def main():
+    global SOURCE_META_FILE, HISTORY_FILE, CENTRAL_MANIFEST
     args = parse_args()
+    SOURCE_META_FILE = from_repo_rel(args.source_meta)
+    HISTORY_FILE = from_repo_rel(args.metadata_dir) / "ingest_history.jsonl"
+    CENTRAL_MANIFEST = from_repo_rel(args.metadata_dir) / "manifest.json"
     now = datetime.now(timezone.utc)
     run_id = new_run_id(now)
 
@@ -685,7 +716,7 @@ def main():
             return 1
 
     # Log của lần ingest mang đúng run_id của lần đó
-    log_file = PROJECT_ROOT / "logs" / f"ingest_{run_id}.txt"
+    log_file = from_repo_rel(args.log_dir) / f"ingest_{run_id}.txt"
     logger = setup_logger(log_file)
 
     source = args.source
@@ -717,7 +748,7 @@ def main():
         )
 
     append_history(record)
-    logger.info("Đã append lịch sử: metadata/ingest_history.jsonl")
+    logger.info(f"Đã append lịch sử: {to_repo_rel(HISTORY_FILE)}")
     logger.info(f"KẾT QUẢ: {record['status']} (run_id={run_id})")
 
     if record["status"] in ("SUCCESS", "SKIPPED_DUPLICATE"):

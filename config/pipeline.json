@@ -1,0 +1,17 @@
+{
+  "source": "data/raw/paysim_data.csv",
+  "source_meta": "metadata/source.json",
+  "dataset": "paysim",
+  "raw_root": "data/raw",
+  "metadata_dir": "metadata",
+  "storage_root": "output/storage",
+  "evidence_root": "evidence/checkpoint6/runs",
+  "dimension": "config/dim_transaction_type.csv",
+  "persist_classified": true,
+  "serving_day": 17,
+  "expected_sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+  "expected_rows": 6362620,
+  "expected_fraud_rows": 8213,
+  "expected_groups": 152,
+  "expected_total_amount": "1144392944759.77"
+}

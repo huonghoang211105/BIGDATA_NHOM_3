@@ -1,0 +1,12 @@
+$ python src/serve.py --day 1 --config output/cp6_tests/20261218T011216Z/config.json --json
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Gold: output/cp6_tests/20261218T011216Z/storage/20261218T011216Z_464f229e/gold | snapshot 193a658afd5a
+JSON [{"type": "TRANSFER", "type_name_vi": "Chuyển tiền", "txn_count": 2, "total_amount": "200.25", "fraud_count": 2, "fraud_amount": "200.25", "fraud_rate_pct": 100.0}, {"type": "CASH_OUT", "type_name_vi": "Rút tiền", "txn_count": 1, "total_amount": "200.25", "fraud_count": 1, "fraud_amount": "200.25", "fraud_rate_pct": 100.0}, {"type": "CASH_IN", "type_name_vi": "Nạp tiền", "txn_count": 1, "total_amount": "300.00", "fraud_count": 0, "fraud_amount": "0.00", "fraud_rate_pct": 0.0}, {"type": "PAYMENT", "type_name_vi": "Thanh toán", "txn_count": 1, "total_amount": "100.50", "fraud_count": 0, "fraud_amount": "0.00", "fraud_rate_pct": 0.0}]
+SUCCESS: The process with PID 24136 (child process of PID 18796) has been terminated.
+SUCCESS: The process with PID 18796 (child process of PID 29784) has been terminated.
+SUCCESS: The process with PID 29784 (child process of PID 8708) has been terminated.
+
+exit code: 0

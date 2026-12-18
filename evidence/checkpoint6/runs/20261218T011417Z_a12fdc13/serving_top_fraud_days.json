@@ -1,0 +1,41 @@
+{
+  "run_id": "20261218T011417Z_a12fdc13",
+  "params": {},
+  "rows": [
+    {
+      "day_index": 17,
+      "txn_count": 425766,
+      "fraud_count": 320,
+      "fraud_amount": "636928450.15",
+      "fraud_rate_pct": "0.075159"
+    },
+    {
+      "day_index": 18,
+      "txn_count": 20999,
+      "fraud_count": 268,
+      "fraud_amount": "544666009.37",
+      "fraud_rate_pct": "1.276251"
+    },
+    {
+      "day_index": 29,
+      "txn_count": 54890,
+      "fraud_count": 260,
+      "fraud_amount": "501946774.66",
+      "fraud_rate_pct": "0.473675"
+    },
+    {
+      "day_index": 30,
+      "txn_count": 11287,
+      "fraud_count": 268,
+      "fraud_amount": "497002529.51",
+      "fraud_rate_pct": "2.374413"
+    },
+    {
+      "day_index": 19,
+      "txn_count": 11300,
+      "fraud_count": 256,
+      "fraud_amount": "460728183.88",
+      "fraud_rate_pct": "2.265487"
+    }
+  ]
+}

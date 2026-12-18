@@ -1,0 +1,53 @@
+{
+  "run_id": "20261218T011524Z_ba115de0",
+  "params": {
+    "day": 17
+  },
+  "rows": [
+    {
+      "type": "TRANSFER",
+      "type_name_vi": "Chuyển tiền",
+      "txn_count": 35618,
+      "total_amount": "29536703239.48",
+      "fraud_count": 160,
+      "fraud_amount": "320910321.62",
+      "fraud_rate_pct": 0.449211
+    },
+    {
+      "type": "CASH_OUT",
+      "type_name_vi": "Rút tiền",
+      "txn_count": 152162,
+      "total_amount": "26218755453.93",
+      "fraud_count": 160,
+      "fraud_amount": "316018128.53",
+      "fraud_rate_pct": 0.105151
+    },
+    {
+      "type": "PAYMENT",
+      "type_name_vi": "Thanh toán",
+      "txn_count": 141614,
+      "total_amount": "2298056690.98",
+      "fraud_count": 0,
+      "fraud_amount": "0.00",
+      "fraud_rate_pct": 0.0
+    },
+    {
+      "type": "CASH_IN",
+      "type_name_vi": "Nạp tiền",
+      "txn_count": 93494,
+      "total_amount": "16180255844.05",
+      "fraud_count": 0,
+      "fraud_amount": "0.00",
+      "fraud_rate_pct": 0.0
+    },
+    {
+      "type": "DEBIT",
+      "type_name_vi": "Ghi nợ",
+      "txn_count": 2878,
+      "total_amount": "16362774.36",
+      "fraud_count": 0,
+      "fraud_amount": "0.00",
+      "fraud_rate_pct": 0.0
+    }
+  ]
+}

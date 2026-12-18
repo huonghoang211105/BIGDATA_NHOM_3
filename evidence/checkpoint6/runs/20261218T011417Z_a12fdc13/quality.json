@@ -1,0 +1,120 @@
+{
+  "run_id": "20261218T011417Z_a12fdc13",
+  "checks_total": 19,
+  "checks": [
+    {
+      "check": "bronze: manifest SUCCESS",
+      "expected": "SUCCESS",
+      "actual": "SUCCESS",
+      "status": "PASS"
+    },
+    {
+      "check": "bronze: SHA-256 file = config",
+      "expected": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+      "actual": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+      "status": "PASS"
+    },
+    {
+      "check": "dimension: khóa type duy nhất",
+      "expected": 5,
+      "actual": 5,
+      "status": "PASS"
+    },
+    {
+      "check": "bronze: số dòng = config",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "input = accepted + rejected",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "silver: tổng số null",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "silver: khóa (step,nameOrig,nameDest) duy nhất",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: grain (day_index,type) duy nhất",
+      "expected": 152,
+      "actual": 152,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số dòng thiếu tên loại",
+      "expected": 0,
+      "actual": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số nhóm = config",
+      "expected": 152,
+      "actual": 152,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: số giao dịch",
+      "expected": 6362620,
+      "actual": 6362620,
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: tổng tiền",
+      "expected": "1144392944759.77",
+      "actual": "1144392944759.77",
+      "status": "PASS"
+    },
+    {
+      "check": "gold = silver: số gian lận",
+      "expected": 8213,
+      "actual": 8213,
+      "status": "PASS"
+    },
+    {
+      "check": "gold: tổng tiền = config",
+      "expected": "1144392944759.77",
+      "actual": "1144392944759.77",
+      "status": "PASS"
+    },
+    {
+      "check": "gold: số gian lận = config",
+      "expected": 8213,
+      "actual": 8213,
+      "status": "PASS"
+    },
+    {
+      "check": "serving risk_by_type: có kết quả",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "serving risk_by_type: khớp Silver",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "serving top_fraud_days: có kết quả",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "check": "serving top_fraud_days: khớp Silver",
+      "expected": true,
+      "actual": true,
+      "status": "PASS"
+    }
+  ]
+}

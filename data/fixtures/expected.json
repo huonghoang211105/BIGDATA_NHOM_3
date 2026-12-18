@@ -1,0 +1,26 @@
+{
+  "note": "Tính tay từ transactions.csv, không lấy từ output của pipeline.",
+  "raw": 17,
+  "accepted": 8,
+  "rejects_by_reason": {
+    "null_value": 2, "blank_text": 1, "step_below_1": 1, "negative_amount": 1,
+    "bad_flag": 1, "unknown_type": 1, "duplicate_key": 2
+  },
+  "gold_columns": ["day_index", "type", "txn_count", "total_amount", "avg_amount", "fraud_count", "fraud_amount", "fraud_rate_pct"],
+  "gold": [
+    [1, "CASH_IN", 1, "300.00", "300.00", 0, "0.00", "0"],
+    [1, "CASH_OUT", 1, "200.25", "200.25", 1, "200.25", "100"],
+    [1, "PAYMENT", 1, "100.50", "100.50", 0, "0.00", "0"],
+    [1, "TRANSFER", 2, "200.25", "100.13", 2, "200.25", "100"],
+    [2, "DEBIT", 1, "50.10", "50.10", 0, "0.00", "0"],
+    [2, "TRANSFER", 2, "2000.00", "1000.00", 1, "1000.10", "50"]
+  ],
+  "total_amount": "2851.10",
+  "fraud_count": 4,
+  "fraud_amount": "1400.60",
+  "top_fraud_days": [
+    {"day_index": 2, "txn_count": 3, "fraud_count": 1, "fraud_amount": "1000.10", "fraud_rate_pct": "33.333333"},
+    {"day_index": 1, "txn_count": 5, "fraud_count": 3, "fraud_amount": "400.50", "fraud_rate_pct": "60"}
+  ],
+  "risk_day_1_order": ["TRANSFER", "CASH_OUT", "CASH_IN", "PAYMENT"]
+}
