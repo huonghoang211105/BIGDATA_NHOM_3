@@ -121,7 +121,7 @@ Hai kết quả đã có từ trước, đo ở phạm vi khác nên không cộ
 |---|---|---|
 | I01, xong | Commit code CP6 | `code_sha256` tính lại trùng với evidence |
 | I02, xong | Chạy trên máy thứ hai (Python 3.12.10, Java 17.0.12) | Fixture [6/6 PASS](../evidence/checkpoint6/tests/may_thu_hai_20261218T021916Z.txt); [PaySim đầy đủ](../evidence/checkpoint6/tests/may_thu_hai_paysim_day_du.txt) SUCCESS, 67,6 s, 5 ngày thiệt hại nhiều nhất trùng từng số |
-| I09, xong | Sửa lỗi lộ ra khi chạy trên máy thứ hai: `manifest.json` trong Git trỏ tới raw của máy khác | Ca mới trong T06, PASS |
+| I09, xong | Sửa lỗi lộ ra khi chạy trên máy thứ hai: `manifest.json` trong Git trỏ tới raw của máy khác | Ca mới trong T06 PASS trên cả hai máy; máy thứ hai chạy lại bản đã sửa: [6/6 PASS](../evidence/checkpoint6/tests/may_thu_hai_20261218T025434Z.txt) |
 | I03, còn mở | Thống nhất với giảng viên cách gọi "thời gian thực" vì hệ thống là batch | Tên đề tài khớp kiến trúc |
 
 Đầy đủ: [issue-log.md](issue-log.md). Hướng dẫn chạy: [README mục 10](../README.md). Dữ liệu mẫu: fixture do nhóm tự viết; PaySim theo giấy phép CC BY-SA 4.0.
@@ -133,7 +133,7 @@ Phân công là đề xuất theo vai trò trong README, nhóm xác nhận và �
 | Việc | Người | Hạn | Test xác nhận |
 |---|---|---|---|
 | Hỏi giảng viên về cách gọi "thời gian thực" | Hương | Trước B15 | I03 |
-| Pull bản đã sửa I09, chạy lại trên máy thứ hai | Dương | Trước B15 | 6/6 PASS; `run_pipeline.py` exit 0 |
+| Chạy thử trọn kịch bản demo trên máy thứ hai, làm máy dự phòng | Dương | Trước B15 | Cả 3 lệnh demo exit 0 |
 | Chạy lại `test_e2e.py --full` trên commit cuối | Dũng | Trước B15 | 8/8 PASS |
 | Rà quy tắc chất lượng, chuẩn bị trả lời về khóa và rejects | Hằng My | Trước B15 | T02, T03 |
 
