@@ -1,0 +1,35 @@
+$ python src/run_pipeline.py --config output/cp6_tests/20261218T011216Z/config.json --log-dir output/cp6_tests/20261218T011216Z/logs
+
+##### [20261218T011300Z_f472b3df] config
+
+##### [20261218T011300Z_f472b3df] ingest
+2026-12-18 08:13:00,744 [INFO] ============================================================
+2026-12-18 08:13:00,744 [INFO] BẮT ĐẦU JOB INGESTION DỮ LIỆU PAYSIM
+2026-12-18 08:13:00,744 [INFO] Run ID: 20261218T011300Z_17a9b0b2
+2026-12-18 08:13:00,744 [INFO] Nguồn: output/cp6_tests/20261218T011216Z/input.csv
+2026-12-18 08:13:00,744 [INFO] Đích dự kiến: output/cp6_tests/20261218T011216Z/raw/fixture/ingest_date=2026-12-18/run_20261218T011300Z_17a9b0b2/input.csv
+2026-12-18 08:13:00,744 [INFO] Log: output/cp6_tests/20261218T011216Z/logs/ingest_20261218T011300Z_17a9b0b2.txt
+2026-12-18 08:13:00,744 [INFO] ============================================================
+2026-12-18 08:13:00,753 [INFO] snapshot_sha256 kỳ vọng (metadata/source.json): 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+2026-12-18 08:13:00,753 [INFO] Quality gate trên file nguồn:
+2026-12-18 08:13:00,753 [ERROR] LỖI INGESTION (FileNotFoundError): File nguồn không tồn tại: output/cp6_tests/20261218T011216Z/input.csv
+2026-12-18 08:13:00,753 [INFO] Đã append lịch sử: output/cp6_tests/20261218T011216Z/metadata/ingest_history.jsonl
+2026-12-18 08:13:00,753 [INFO] KẾT QUẢ: FAILED (run_id=20261218T011300Z_17a9b0b2)
+
+INGESTION FAILED run_id=20261218T011300Z_17a9b0b2: FileNotFoundError: File nguồn không tồn tại: output/cp6_tests/20261218T011216Z/input.csv
+Xem log: output/cp6_tests/20261218T011216Z/logs/ingest_20261218T011300Z_17a9b0b2.txt
+
+Traceback (most recent call last):
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 121, in run
+    record['ingest_status'] = timed('ingest', ingest, cfg, log_dir)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 112, in timed
+    value = function(*args)
+            ^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 66, in ingest
+    raise RuntimeError(reason[-1] if reason else 'Ingest lỗi')
+RuntimeError: INGESTION FAILED run_id=20261218T011300Z_17a9b0b2: FileNotFoundError: File nguồn không tồn tại: output/cp6_tests/20261218T011216Z/input.csv
+
+RUN {"run_id": "20261218T011300Z_f472b3df", "status": "FAILED", "failed_stage": "ingest", "error": "RuntimeError: INGESTION FAILED run_id=20261218T011300Z_17a9b0b2: FileNotFoundError: File nguồn không tồn tại: output/cp6_tests/20261218T011216Z/input.csv", "ingest_status": null, "rows_in": null, "rows_accepted": null, "rows_rejected": null, "gold_rows": null, "total_amount": null, "fraud_count": null, "runtime_sec": 0.155, "output": null}
+
+exit code: 1

@@ -1,0 +1,68 @@
+$ python src/run_pipeline.py --config output/cp6_tests/20261218T011216Z/mismatch.json --log-dir output/cp6_tests/20261218T011216Z/logs
+
+##### [20261218T011301Z_df82966e] config
+
+##### [20261218T011301Z_df82966e] ingest
+2026-12-18 08:13:02,033 [INFO] ============================================================
+2026-12-18 08:13:02,033 [INFO] BẮT ĐẦU JOB INGESTION DỮ LIỆU PAYSIM
+2026-12-18 08:13:02,033 [INFO] Run ID: 20261218T011302Z_f48d3070
+2026-12-18 08:13:02,033 [INFO] Nguồn: output/cp6_tests/20261218T011216Z/input.csv
+2026-12-18 08:13:02,033 [INFO] Đích dự kiến: output/cp6_tests/20261218T011216Z/raw/fixture/ingest_date=2026-12-18/run_20261218T011302Z_f48d3070/input.csv
+2026-12-18 08:13:02,033 [INFO] Log: output/cp6_tests/20261218T011216Z/logs/ingest_20261218T011302Z_f48d3070.txt
+2026-12-18 08:13:02,033 [INFO] ============================================================
+2026-12-18 08:13:02,042 [INFO] snapshot_sha256 kỳ vọng (metadata/source.json): 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+2026-12-18 08:13:02,042 [INFO] Quality gate trên file nguồn:
+2026-12-18 08:13:02,043 [INFO]   - Tồn tại, 1,020 bytes > 0, header 11 cột PaySim: OK
+2026-12-18 08:13:02,044 [INFO]   - SHA-256 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67 khớp snapshot_sha256: OK
+2026-12-18 08:13:02,044 [INFO] SKIPPED_DUPLICATE: trùng snapshot với run 20261218T011217Z_c6ea2f45
+2026-12-18 08:13:02,044 [INFO] Raw hiện có: output/cp6_tests/20261218T011216Z/raw/fixture/ingest_date=2026-12-18/run_20261218T011217Z_c6ea2f45/input.csv (không copy, không tạo thư mục mới)
+2026-12-18 08:13:02,045 [INFO] Đã append lịch sử: output/cp6_tests/20261218T011216Z/metadata/ingest_history.jsonl
+2026-12-18 08:13:02,045 [INFO] KẾT QUẢ: SKIPPED_DUPLICATE (run_id=20261218T011302Z_f48d3070)
+
+SKIPPED_DUPLICATE run_id=20261218T011302Z_f48d3070 destination=output/cp6_tests/20261218T011216Z/raw/fixture/ingest_date=2026-12-18/run_20261218T011217Z_c6ea2f45/input.csv
+
+
+##### [20261218T011301Z_df82966e] verify_bronze
+[PASS] bronze: manifest SUCCESS: expected=SUCCESS actual=SUCCESS
+[PASS] bronze: SHA-256 file = config: expected=193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67 actual=193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+
+##### [20261218T011301Z_df82966e] spark_startup
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+##### [20261218T011301Z_df82966e] build
+
+=== BUILD 20261218T011301Z_df82966e ===
+[PASS] dimension: khóa type duy nhất: expected=5 actual=5
+[PASS] bronze: số dòng = config: expected=17 actual=17
+[PASS] input = accepted + rejected: expected=17 actual=17
+[PASS] silver: tổng số null: expected=0 actual=0
+[PASS] silver: khóa (step,nameOrig,nameDest) duy nhất: expected=8 actual=8
+[PASS] gold: grain (day_index,type) duy nhất: expected=6 actual=6
+[PASS] gold: số dòng thiếu tên loại: expected=0 actual=0
+[PASS] gold: số nhóm = config: expected=6 actual=6
+[PASS] gold = silver: số giao dịch: expected=8 actual=8
+[PASS] gold = silver: tổng tiền: expected=2851.10 actual=2851.10
+[PASS] gold = silver: số gian lận: expected=4 actual=4
+[FAIL] gold: tổng tiền = config: expected=2851.11 actual=2851.10
+Traceback (most recent call last):
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 134, in run
+    built = timed('build', P.build, spark, bronze, dim_path, cfg, storage, run_id, cfg['persist_classified'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 112, in timed
+    value = function(*args)
+            ^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\storage_pipeline.py", line 76, in build
+    check('gold: tổng tiền = config', Decimal(expected['expected_total_amount']), g['amount'])
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\storage_pipeline.py", line 30, in check
+    raise RuntimeError(f'Quality gate FAIL: {name}')
+RuntimeError: Quality gate FAIL: gold: tổng tiền = config
+
+RUN {"run_id": "20261218T011301Z_df82966e", "status": "FAILED", "failed_stage": "build", "error": "RuntimeError: Quality gate FAIL: gold: tổng tiền = config", "ingest_status": "SKIPPED_DUPLICATE", "rows_in": null, "rows_accepted": null, "rows_rejected": null, "gold_rows": null, "total_amount": null, "fraud_count": null, "runtime_sec": 11.8, "output": null}
+SUCCESS: The process with PID 10636 (child process of PID 14180) has been terminated.
+SUCCESS: The process with PID 14180 (child process of PID 9504) has been terminated.
+SUCCESS: The process with PID 9504 (child process of PID 14204) has been terminated.
+
+exit code: 1

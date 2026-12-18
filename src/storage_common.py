@@ -26,8 +26,8 @@ KEY = ['step', 'nameOrig', 'nameDest']
 GOLD_KEY = ['day_index', 'type']
 
 
-def get_spark(app, event_log=False, master='local[*]'):
-    """SparkSession local, driver 4g. Tự tìm HADOOP_HOME như pipeline CP3 nếu chưa đặt."""
+def prepare_env():
+    """Tự tìm HADOOP_HOME và JDK portable trên Windows nếu biến môi trường chưa đặt."""
     os.environ['PYSPARK_PYTHON'] = os.environ['PYSPARK_DRIVER_PYTHON'] = sys.executable
     if os.name == 'nt' and 'HADOOP_HOME' not in os.environ:
         for cand in (Path('D:/hadoop'), Path('C:/hadoop')):
@@ -40,6 +40,11 @@ def get_spark(app, event_log=False, master='local[*]'):
         for cand in sorted(Path('D:/bigdata_tools').glob('jdk-17*')):
             os.environ['JAVA_HOME'] = str(cand)
             os.environ['PATH'] = f"{cand / 'bin'}{os.pathsep}{os.environ['PATH']}"
+
+
+def get_spark(app, event_log=False, master='local[*]'):
+    """SparkSession local, driver 4g."""
+    prepare_env()
     from pyspark.sql import SparkSession
     builder = (SparkSession.builder.master(master).appName(app)
                .config('spark.driver.memory', '4g').config('spark.ui.showConsoleProgress', 'false'))
@@ -90,8 +95,10 @@ def read_dim(spark, path):
             .withColumn('type', F.upper(F.trim('type'))))
 
 
-def split_silver(raw, dim):
+def split_silver(raw, dim, persist=False):
     """Bronze -> (silver, rejects). Mỗi dòng input đi vào đúng một trong hai bảng.
+
+    persist=True (CP6): giữ bảng đã phân loại để lần ghi rejects không phải đọc và phân loại lại CSV.
 
     rejects có thêm reject_reason. Mọi bản của khóa trùng đều bị cách ly (không tự chọn bản nào đúng).
     amount = 0 vẫn hợp lệ: cả 16 dòng như vậy trong PaySim đều là gian lận.
@@ -115,6 +122,8 @@ def split_silver(raw, dim):
              ('unknown_type', F.col('_known').isNull()), ('duplicate_key', F.col('_dup').isNotNull())]
     # when(null) không khớp và concat_ws bỏ qua null, nên so sánh với null không thể làm mất dòng.
     df = df.withColumn('reject_reason', F.concat_ws(',', *[F.when(rule, F.lit(n)) for n, rule in rules]))
+    if persist:
+        df = df.persist()
     silver = (df.filter(F.col('reject_reason') == '').select(*names)
               .withColumn('hour_index', F.pmod(F.col('step') - 1, F.lit(24)))
               .withColumn('day_index', (F.floor((F.col('step') - 1) / 24) + 1).cast('int')))

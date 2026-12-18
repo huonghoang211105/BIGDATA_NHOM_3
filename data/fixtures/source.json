@@ -1,0 +1,5 @@
+{
+  "dataset": "fixture",
+  "description": "17 giao dịch giả do nhóm tự viết cho test Checkpoint 6, cùng schema PaySim",
+  "snapshot_sha256": "193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67"
+}

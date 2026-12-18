@@ -11,20 +11,36 @@
 
 ---
 
+## Chạy thử nhanh (không cần tải PaySim)
+
+Cần Python 3.11 hoặc 3.12, Java 17 và winutils (Windows), cài đặt ở mục 10.1.
+
+```powershell
+python src/run_pipeline.py --config config/pipeline.fixture.json        # nguồn → Bronze → Silver → Gold → serving
+python src/serve.py --day 1 --config config/pipeline.fixture.json       # hỏi kết quả
+python tests/test_e2e.py                                                # T01–T06, khoảng 2 phút
+```
+
+Hệ thống là **batch**, chưa có streaming. Chi tiết: mục 10.
+
+---
 
 ## 1. Cấu trúc Repository
 
 ```text
 BIGDATA_NHOM_3/
-├── README.md                           # Tài liệu tổng thể hướng dẫn đồ án (CP2 → CP5)
+├── README.md                           # Tài liệu tổng thể hướng dẫn đồ án (CP2 → CP6)
 ├── requirements.txt                    # Thư viện phụ thuộc (pyspark==3.5.9, ghim cứng)
 ├── .gitignore                          # Cấu hình loại trừ raw lớn, venv, output
 │
 ├── config/
 │   ├── config.json                     # Cấu hình pipeline CP3 (input_manifest, SHA-256, số đối soát)
+│   ├── pipeline.json                   # [CP6] Config chạy end-to-end trên PaySim
+│   ├── pipeline.fixture.json           # [CP6] Config mẫu, chạy với fixture 17 dòng
 │   └── dim_transaction_type.csv        # Dimension danh mục loại giao dịch (5 dòng)
 │
 ├── data/
+│   ├── fixtures/                       # [CP6] 17 giao dịch giả do nhóm viết + expected.json tính tay
 │   ├── sample/                         # [Trong Git] Mẫu nhỏ để chạy thử
 │   │   ├── .gitattributes              # *.csv -text: giữ nguyên byte để SHA-256 không đổi
 │   │   ├── README.md                   # Nguồn cắt, số dòng, SHA-256 của sample
@@ -104,11 +120,14 @@ BIGDATA_NHOM_3/
 │   ├── storage_benchmark.py            # [CP5] So CSV / Parquet / Parquet theo ngày
 │   ├── serve.py                        # [CP5] Demo truy vấn trên Gold
 │   ├── run_checkpoint5.py              # [CP5] Chạy toàn bộ CP5, lưu log
+│   ├── run_pipeline.py                 # [CP6] Một lệnh: ingest → build → quality gate → serving → publish; --status
+│   ├── pipeline_benchmark.py           # [CP6] Đo end-to-end trước/sau, xen kẽ, ≥ 3 lần mỗi bên
 │   └── make_figures.py                 # [CP4] Hình báo cáo (reports/figures/*.png) từ benchmark.csv + stage metrics
 │
 ├── tests/
 │   ├── test_dup_check.py               # [CP4] Kiểm trùng mới (hash-prefilter) == cách cũ, kể cả va chạm hash
 │   ├── test_storage.py                 # [CP5] Dữ liệu bẩn: 9 dòng lỗi bị loại đúng lý do, KPI tính tay
+│   ├── test_e2e.py                     # [CP6] T01–T06 qua lệnh thật, trong sandbox; --full thêm PaySim thật
 │   └── check_ast_unchanged.py          # [CP4] Chứng minh commit chỉ đổi comment/docstring (so AST)
 │
 ├── sql/                                # [CP5] Truy vấn serving: risk_by_type.sql, top_fraud_days.sql
@@ -563,3 +582,64 @@ Kiểm tra: 38/38 PASS, hai lần build giống hệt. Giới hạn của phép 
 
 **Lưu ý lineage:** CP5 ingest lại cùng snapshot trên máy khác, nên `metadata/manifest.json` nay trỏ tới raw run
 `20261216T155609Z_e5844d19`. Số liệu CP3 và CP4 ở các mục trên thuộc raw run `20261112T175026Z_822219b0`. Hai bản cùng SHA-256.
+
+---
+
+## 10. Checkpoint 6 — Tích hợp và kiểm thử
+
+Báo cáo: [`reports/checkpoint6.md`](reports/checkpoint6.md). Slide: `reports/BigData_DoAn6_Checkpoint6_Report_Nhom3.pptx`.
+Test: [`reports/test-results.csv`](reports/test-results.csv). Benchmark: [`reports/benchmark-checkpoint6.csv`](reports/benchmark-checkpoint6.csv).
+Lỗi và rủi ro: [`reports/issue-log.md`](reports/issue-log.md). Evidence: [`evidence/checkpoint6/`](evidence/checkpoint6/).
+
+### 10.1. Cài đặt
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Trên Windows, đặt winutils ở `D:\hadoop\bin`. Nếu máy chưa có Java, đặt JDK 17 ở `D:\bigdata_tools\jdk-17*`.
+Script tự tìm hai chỗ này; để ở nơi khác thì đặt `HADOOP_HOME` và `JAVA_HOME`.
+
+### 10.2. Chạy
+
+```powershell
+# PaySim thật: đặt file Kaggle vào data/raw/paysim_data.csv trước (mục 2)
+python src/run_pipeline.py
+python src/serve.py --day 17
+python src/serve.py --top-days
+python src/run_pipeline.py --status          # lịch sử chạy, runtime, lần công bố gần nhất
+
+python tests/test_e2e.py                     # T01–T06, fixture trong sandbox
+python tests/test_e2e.py --full              # thêm PaySim thật, ghi reports/test-results.csv
+python src/pipeline_benchmark.py --runs 5    # khoảng 10 phút
+python reports/build_checkpoint6_pptx.py     # dựng lại slide, cần python-pptx
+```
+
+Exit code 0 là thành công, 1 là lỗi. Output: `output/storage/<run_id>/{silver,gold,rejects}`; `output/storage/latest.json` trỏ bản đang phục vụ.
+
+### 10.3. Khi có lỗi
+
+| Dấu hiệu | Cách xử lý |
+|---|---|
+| `failed_stage: config` | Sửa file config: JSON hỏng hoặc thiếu khóa |
+| `failed_stage: ingest` | Đặt lại đúng file nguồn. SHA-256 phải khớp `metadata/source.json` |
+| `failed_stage: build` | Xem kiểm tra `[FAIL]` hoặc dòng `MALFORMED_RECORD` trong log |
+
+Sửa xong thì chạy lại đúng lệnh cũ. Run lỗi không đổi `latest.json`, nên `serve.py` vẫn trả kết quả đúng trước đó.
+Thư mục build của run lỗi còn lại trong `output/storage/` để tra cứu; có thể xóa tay mọi bản mà `latest.json` không trỏ tới.
+
+### 10.4. Đối chiếu code với evidence
+
+Mỗi run ghi `code_sha256`, băm từ `src/*.py` và `sql/*.sql`. Tính lại trên commit đang có rồi so với `evidence/checkpoint6/runs/*/run.json`:
+
+```powershell
+python -c "import sys; sys.path.insert(0, 'src'); import run_pipeline; print(run_pipeline.code_sha256())"
+```
+
+### 10.5. Giới hạn
+
+- Chạy local một máy, một tiến trình ghi tại một thời điểm.
+- Mỗi snapshot mới phải cập nhật SHA-256 và các số đối soát trong config.
+- Thống kê gian lận đã gắn nhãn, chưa dự đoán và chưa xử lý theo thời gian thực.

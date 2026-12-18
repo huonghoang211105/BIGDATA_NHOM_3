@@ -1,0 +1,391 @@
+$ python src/run_pipeline.py --config output/cp6_tests/20261218T011216Z/wrong.json --log-dir output/cp6_tests/20261218T011216Z/logs
+
+##### [20261218T011314Z_6118636e] config
+
+##### [20261218T011314Z_6118636e] ingest
+2026-12-18 08:13:15,112 [INFO] ============================================================
+2026-12-18 08:13:15,112 [INFO] BẮT ĐẦU JOB INGESTION DỮ LIỆU PAYSIM
+2026-12-18 08:13:15,112 [INFO] Run ID: 20261218T011315Z_7b2cfe23
+2026-12-18 08:13:15,112 [INFO] Nguồn: output/cp6_tests/20261218T011216Z/wrong_type.csv
+2026-12-18 08:13:15,112 [INFO] Đích dự kiến: output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/wrong_type.csv
+2026-12-18 08:13:15,112 [INFO] Log: output/cp6_tests/20261218T011216Z/logs/ingest_20261218T011315Z_7b2cfe23.txt
+2026-12-18 08:13:15,112 [INFO] ============================================================
+2026-12-18 08:13:15,140 [INFO] snapshot_sha256 kỳ vọng (metadata/source.json): 6e41b88c3efa82b431adc33a6265847d19f3310f547c1a6753320832f50580dd
+2026-12-18 08:13:15,140 [INFO] Quality gate trên file nguồn:
+2026-12-18 08:13:15,144 [INFO]   - Tồn tại, 1,017 bytes > 0, header 11 cột PaySim: OK
+2026-12-18 08:13:15,145 [INFO]   - SHA-256 6e41b88c3efa82b431adc33a6265847d19f3310f547c1a6753320832f50580dd khớp snapshot_sha256: OK
+2026-12-18 08:13:15,147 [INFO] Đang sao chép binary từ file local: output/cp6_tests/20261218T011216Z/wrong_type.csv
+2026-12-18 08:13:15,150 [INFO] Quality gate trên bản sao (.part) trước khi công bố:
+2026-12-18 08:13:15,154 [INFO]   - Tồn tại, 1,017 bytes > 0, header 11 cột PaySim: OK
+2026-12-18 08:13:15,155 [INFO]   - SHA-256 6e41b88c3efa82b431adc33a6265847d19f3310f547c1a6753320832f50580dd khớp snapshot_sha256: OK
+2026-12-18 08:13:15,157 [INFO] Đã lưu file raw: output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/wrong_type.csv (1,017 bytes)
+2026-12-18 08:13:15,162 [INFO] Đã lưu Manifest run: output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/manifest.json
+2026-12-18 08:13:15,162 [INFO] Đã cập nhật con trỏ: output/cp6_tests/20261218T011216Z/metadata_wrong/manifest.json
+2026-12-18 08:13:15,163 [INFO] INGESTION SUCCESS: output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/wrong_type.csv
+2026-12-18 08:13:15,165 [INFO] Đã append lịch sử: output/cp6_tests/20261218T011216Z/metadata_wrong/ingest_history.jsonl
+2026-12-18 08:13:15,165 [INFO] KẾT QUẢ: SUCCESS (run_id=20261218T011315Z_7b2cfe23)
+
+SUCCESS run_id=20261218T011315Z_7b2cfe23 destination=output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/wrong_type.csv
+
+
+##### [20261218T011314Z_6118636e] verify_bronze
+[PASS] bronze: manifest SUCCESS: expected=SUCCESS actual=SUCCESS
+[PASS] bronze: SHA-256 file = config: expected=6e41b88c3efa82b431adc33a6265847d19f3310f547c1a6753320832f50580dd actual=6e41b88c3efa82b431adc33a6265847d19f3310f547c1a6753320832f50580dd
+
+##### [20261218T011314Z_6118636e] spark_startup
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+##### [20261218T011314Z_6118636e] build
+
+=== BUILD 20261218T011314Z_6118636e ===
+[PASS] dimension: khóa type duy nhất: expected=5 actual=5
+26/12/18 08:13:35 ERROR Executor: Exception in task 0.0 in stage 15.0 (TID 9)
+org.apache.spark.SparkException: Encountered error while reading file file:///D:/HOC/NAM%204/nam%204/Tai%20lieu%20gui%20SV/Tai%20lieu%20gui%20SV/code/big_data/BIGDATA_NHOM_3/output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/wrong_type.csv. Details:
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFilesError(QueryExecutionErrors.scala:864)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:296)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:131)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage5.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+	at org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer$$anon$1.hasNext(InMemoryRelation.scala:119)
+	at org.apache.spark.sql.execution.columnar.CachedRDDBuilder$$anon$2.hasNext(InMemoryRelation.scala:275)
+	at org.apache.spark.storage.memory.MemoryStore.putIterator(MemoryStore.scala:223)
+	at org.apache.spark.storage.memory.MemoryStore.putIteratorAsValues(MemoryStore.scala:302)
+	at org.apache.spark.storage.BlockManager.$anonfun$doPutIterator$1(BlockManager.scala:1597)
+	at org.apache.spark.storage.BlockManager.org$apache$spark$storage$BlockManager$$doPut(BlockManager.scala:1524)
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1588)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:1389)
+	at org.apache.spark.storage.BlockManager.getOrElseUpdateRDDBlock(BlockManager.scala:1343)
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:379)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:329)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.SparkException: [MALFORMED_RECORD_IN_PARSING.WITHOUT_SUGGESTION] Malformed records are detected in record parsing: [1,PAYMENT,null,C100,1000.00,899.50,M100,0.00,0.00,0,0].
+Parse Mode: FAILFAST. To process malformed records as null result, try setting the option 'mode' as 'PERMISSIVE'. 
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.malformedRecordsDetectedInRecordParsingError(QueryExecutionErrors.scala:1611)
+	at org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:79)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$2(UnivocityParser.scala:457)
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:131)
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:286)
+	... 27 more
+Caused by: org.apache.spark.sql.catalyst.util.BadRecordException: java.lang.NumberFormatException: Character a is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.org$apache$spark$sql$catalyst$csv$UnivocityParser$$convert(UnivocityParser.scala:366)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$parse$2(UnivocityParser.scala:308)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$1(UnivocityParser.scala:453)
+	at org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:60)
+	... 33 more
+Caused by: java.lang.NumberFormatException: Character a is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:586)
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:471)
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:900)
+	at org.apache.spark.sql.catalyst.expressions.ExprUtils$.$anonfun$getDecimalParser$1(ExprUtils.scala:84)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$16(UnivocityParser.scala:216)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.nullSafeDatum(UnivocityParser.scala:292)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$15(UnivocityParser.scala:215)
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.org$apache$spark$sql$catalyst$csv$UnivocityParser$$convert(UnivocityParser.scala:347)
+	... 36 more
+26/12/18 08:13:35 ERROR TaskSetManager: Task 0 in stage 15.0 failed 1 times; aborting job
+Traceback (most recent call last):
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 134, in run
+    built = timed('build', P.build, spark, bronze, dim_path, cfg, storage, run_id, cfg['persist_classified'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 112, in timed
+    value = function(*args)
+            ^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\storage_pipeline.py", line 49, in build
+    .parquet((out / 'silver').as_posix()))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\sql\readwriter.py", line 1721, in parquet
+    self._jwrite.parquet(path)
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\py4j\java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\errors\exceptions\captured.py", line 179, in deco
+    return f(*a, **kw)
+           ^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\py4j\protocol.py", line 327, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o272.parquet.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 15.0 failed 1 times, most recent failure: Lost task 0.0 in stage 15.0 (TID 9) (bun-dung.tail1db325.ts.net. executor driver): org.apache.spark.SparkException: Encountered error while reading file file:///D:/HOC/NAM%204/nam%204/Tai%20lieu%20gui%20SV/Tai%20lieu%20gui%20SV/code/big_data/BIGDATA_NHOM_3/output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/wrong_type.csv. Details:
+
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFilesError(QueryExecutionErrors.scala:864)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:296)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:131)
+
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage5.processNext(Unknown Source)
+
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+
+	at org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer$$anon$1.hasNext(InMemoryRelation.scala:119)
+
+	at org.apache.spark.sql.execution.columnar.CachedRDDBuilder$$anon$2.hasNext(InMemoryRelation.scala:275)
+
+	at org.apache.spark.storage.memory.MemoryStore.putIterator(MemoryStore.scala:223)
+
+	at org.apache.spark.storage.memory.MemoryStore.putIteratorAsValues(MemoryStore.scala:302)
+
+	at org.apache.spark.storage.BlockManager.$anonfun$doPutIterator$1(BlockManager.scala:1597)
+
+	at org.apache.spark.storage.BlockManager.org$apache$spark$storage$BlockManager$$doPut(BlockManager.scala:1524)
+
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1588)
+
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:1389)
+
+	at org.apache.spark.storage.BlockManager.getOrElseUpdateRDDBlock(BlockManager.scala:1343)
+
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:379)
+
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:329)
+
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+Caused by: org.apache.spark.SparkException: [MALFORMED_RECORD_IN_PARSING.WITHOUT_SUGGESTION] Malformed records are detected in record parsing: [1,PAYMENT,null,C100,1000.00,899.50,M100,0.00,0.00,0,0].
+Parse Mode: FAILFAST. To process malformed records as null result, try setting the option 'mode' as 'PERMISSIVE'. 
+
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.malformedRecordsDetectedInRecordParsingError(QueryExecutionErrors.scala:1611)
+
+	at org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:79)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$2(UnivocityParser.scala:457)
+
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:131)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:286)
+
+	... 27 more
+
+Caused by: org.apache.spark.sql.catalyst.util.BadRecordException: java.lang.NumberFormatException: Character a is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.org$apache$spark$sql$catalyst$csv$UnivocityParser$$convert(UnivocityParser.scala:366)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$parse$2(UnivocityParser.scala:308)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$1(UnivocityParser.scala:453)
+
+	at org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:60)
+
+	... 33 more
+
+Caused by: java.lang.NumberFormatException: Character a is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:586)
+
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:471)
+
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:900)
+
+	at org.apache.spark.sql.catalyst.expressions.ExprUtils$.$anonfun$getDecimalParser$1(ExprUtils.scala:84)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$16(UnivocityParser.scala:216)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.nullSafeDatum(UnivocityParser.scala:292)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$15(UnivocityParser.scala:215)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.org$apache$spark$sql$catalyst$csv$UnivocityParser$$convert(UnivocityParser.scala:347)
+
+	... 36 more
+
+
+Driver stacktrace:
+
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)
+
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2834)
+
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2833)
+
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2833)
+
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1253)
+
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1253)
+
+	at scala.Option.foreach(Option.scala:407)
+
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1253)
+
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3102)
+
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3036)
+
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3025)
+
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+
+Caused by: org.apache.spark.SparkException: Encountered error while reading file file:///D:/HOC/NAM%204/nam%204/Tai%20lieu%20gui%20SV/Tai%20lieu%20gui%20SV/code/big_data/BIGDATA_NHOM_3/output/cp6_tests/20261218T011216Z/raw/wrong_type/ingest_date=2026-12-18/run_20261218T011315Z_7b2cfe23/wrong_type.csv. Details:
+
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFilesError(QueryExecutionErrors.scala:864)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:296)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:131)
+
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage5.processNext(Unknown Source)
+
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
+
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
+
+	at org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer$$anon$1.hasNext(InMemoryRelation.scala:119)
+
+	at org.apache.spark.sql.execution.columnar.CachedRDDBuilder$$anon$2.hasNext(InMemoryRelation.scala:275)
+
+	at org.apache.spark.storage.memory.MemoryStore.putIterator(MemoryStore.scala:223)
+
+	at org.apache.spark.storage.memory.MemoryStore.putIteratorAsValues(MemoryStore.scala:302)
+
+	at org.apache.spark.storage.BlockManager.$anonfun$doPutIterator$1(BlockManager.scala:1597)
+
+	at org.apache.spark.storage.BlockManager.org$apache$spark$storage$BlockManager$$doPut(BlockManager.scala:1524)
+
+	at org.apache.spark.storage.BlockManager.doPutIterator(BlockManager.scala:1588)
+
+	at org.apache.spark.storage.BlockManager.getOrElseUpdate(BlockManager.scala:1389)
+
+	at org.apache.spark.storage.BlockManager.getOrElseUpdateRDDBlock(BlockManager.scala:1343)
+
+	at org.apache.spark.rdd.RDD.getOrCompute(RDD.scala:379)
+
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:329)
+
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+Caused by: org.apache.spark.SparkException: [MALFORMED_RECORD_IN_PARSING.WITHOUT_SUGGESTION] Malformed records are detected in record parsing: [1,PAYMENT,null,C100,1000.00,899.50,M100,0.00,0.00,0,0].
+Parse Mode: FAILFAST. To process malformed records as null result, try setting the option 'mode' as 'PERMISSIVE'. 
+
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.malformedRecordsDetectedInRecordParsingError(QueryExecutionErrors.scala:1611)
+
+	at org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:79)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$2(UnivocityParser.scala:457)
+
+	at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+
+	at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.hasNext(FileScanRDD.scala:131)
+
+	at org.apache.spark.sql.execution.datasources.FileScanRDD$$anon$1.nextIterator(FileScanRDD.scala:286)
+
+	... 27 more
+
+Caused by: org.apache.spark.sql.catalyst.util.BadRecordException: java.lang.NumberFormatException: Character a is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.org$apache$spark$sql$catalyst$csv$UnivocityParser$$convert(UnivocityParser.scala:366)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$parse$2(UnivocityParser.scala:308)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser$.$anonfun$parseIterator$1(UnivocityParser.scala:453)
+
+	at org.apache.spark.sql.catalyst.util.FailureSafeParser.parse(FailureSafeParser.scala:60)
+
+	... 33 more
+
+Caused by: java.lang.NumberFormatException: Character a is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:586)
+
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:471)
+
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:900)
+
+	at org.apache.spark.sql.catalyst.expressions.ExprUtils$.$anonfun$getDecimalParser$1(ExprUtils.scala:84)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$16(UnivocityParser.scala:216)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.nullSafeDatum(UnivocityParser.scala:292)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.$anonfun$makeConverter$15(UnivocityParser.scala:215)
+
+	at org.apache.spark.sql.catalyst.csv.UnivocityParser.org$apache$spark$sql$catalyst$csv$UnivocityParser$$convert(UnivocityParser.scala:347)
+
+	... 36 more
+
+
+
+RUN {"run_id": "20261218T011314Z_6118636e", "status": "FAILED", "failed_stage": "build", "error": "Py4JJavaError: Caused by: org.apache.spark.SparkException: [MALFORMED_RECORD_IN_PARSING.WITHOUT_SUGGESTION] Malformed records are detected in record parsing: [1,PAYMENT,null,C100,1000.00,899.50,M100,0.00,0.00,0,0].", "ingest_status": "SUCCESS", "rows_in": null, "rows_accepted": null, "rows_rejected": null, "gold_rows": null, "total_amount": null, "fraud_count": null, "runtime_sec": 20.966, "output": null}
+SUCCESS: The process with PID 26280 (child process of PID 24800) has been terminated.
+SUCCESS: The process with PID 24800 (child process of PID 26004) has been terminated.
+SUCCESS: The process with PID 26004 (child process of PID 25840) has been terminated.
+
+exit code: 1

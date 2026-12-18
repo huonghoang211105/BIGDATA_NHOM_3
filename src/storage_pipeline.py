@@ -30,21 +30,26 @@ def check(name, expected, actual):
         raise RuntimeError(f'Quality gate FAIL: {name}')
 
 
-def build(spark, bronze, dim_path, expected):
-    """Một lần build đầy đủ vào thư mục mới, rồi kiểm trên dữ liệu đọc lại từ đĩa."""
+def build(spark, bronze, dim_path, expected, root=None, build_id=None, persist=False):
+    """Một lần build đầy đủ vào thư mục mới, rồi kiểm trên dữ liệu đọc lại từ đĩa.
+
+    root, build_id, persist do src/run_pipeline.py (CP6) truyền vào; mặc định giữ hành vi CP5.
+    """
     from pyspark.sql import functions as F
-    build_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_') + uuid.uuid4().hex[:8]
-    out = C.STORAGE / build_id
+    build_id = build_id or datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_') + uuid.uuid4().hex[:8]
+    out = (root or C.STORAGE) / build_id
     print(f'\n=== BUILD {build_id} ===', flush=True)
     started = perf_counter()
     raw, dim = C.read_csv(spark, bronze, C.bronze_schema()), C.read_dim(spark, dim_path)
     check('dimension: khóa type duy nhất', dim.count(), dim.select('type').distinct().count())
-    silver, rejects = C.split_silver(raw, dim)
+    silver, rejects = C.split_silver(raw, dim, persist)
     # repartition theo ngày: mỗi ngày đúng 1 file, tránh 31 ngày x N task file nhỏ.
     (silver.repartition(31, 'day_index').sortWithinPartitions('day_index', *C.KEY)
      .write.mode('errorifexists').partitionBy('day_index').option('compression', 'snappy')
      .parquet((out / 'silver').as_posix()))
     rejects.write.mode('errorifexists').parquet((out / 'rejects').as_posix())
+    if persist:
+        spark.catalog.clearCache()  # các kiểm tra bên dưới phải đọc lại từ đĩa, không từ cache
     silver = spark.read.parquet((out / 'silver').as_posix())
     rejects = spark.read.parquet((out / 'rejects').as_posix())
     (C.to_gold(silver, dim).coalesce(1).sortWithinPartitions(*C.GOLD_KEY)

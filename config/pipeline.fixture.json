@@ -1,0 +1,17 @@
+{
+  "source": "data/fixtures/transactions.csv",
+  "source_meta": "data/fixtures/source.json",
+  "dataset": "fixture",
+  "raw_root": "output/fixture/raw",
+  "metadata_dir": "output/fixture/metadata",
+  "storage_root": "output/fixture/storage",
+  "evidence_root": "output/fixture/evidence",
+  "dimension": "config/dim_transaction_type.csv",
+  "persist_classified": true,
+  "serving_day": 1,
+  "expected_sha256": "193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67",
+  "expected_rows": 17,
+  "expected_fraud_rows": 4,
+  "expected_groups": 6,
+  "expected_total_amount": "2851.10"
+}

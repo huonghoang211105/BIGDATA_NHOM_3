@@ -1,0 +1,12 @@
+$ python src/serve.py --top-days --config output/cp6_tests/20261218T011216Z/config.json --json
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Gold: output/cp6_tests/20261218T011216Z/storage/20261218T011246Z_ba321a80/gold | snapshot 193a658afd5a
+JSON [{"day_index": 2, "txn_count": 3, "fraud_count": 1, "fraud_amount": "1000.10", "fraud_rate_pct": "33.333333"}, {"day_index": 1, "txn_count": 5, "fraud_count": 3, "fraud_amount": "400.50", "fraud_rate_pct": "60.000000"}]
+SUCCESS: The process with PID 20072 (child process of PID 30352) has been terminated.
+SUCCESS: The process with PID 30352 (child process of PID 29556) has been terminated.
+SUCCESS: The process with PID 29556 (child process of PID 11696) has been terminated.
+
+exit code: 0
