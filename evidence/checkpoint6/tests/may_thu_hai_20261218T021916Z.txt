@@ -1,0 +1,11 @@
+Console của python tests/test_e2e.py trên máy thứ hai, chép từ màn hình do thành viên nhóm gửi (lược cảnh báo Spark và lý do lỗi T05).
+Log đầy đủ nằm trên máy đó: evidence/checkpoint6/tests/20261218T021916Z
+
+Python 3.12.10; PySpark 3.5.9; Java (PATH): java version "17.0.12" 2024-07-16 LTS
+[PASS] T01: Gold khớp=True; serving ngày khớp=True; thứ tự loại ngày 1=['TRANSFER', 'CASH_OUT', 'CASH_IN', 'PAYMENT']; tổng tiền=2851.10
+[PASS] T02: rejects={'null_value': 2, 'blank_text': 1, 'step_below_1': 1, 'negative_amount': 1, 'bad_flag': 1, 'unknown_type': 1, 'duplicate_key': 2}; sai kiểu: exit=1, bước=build
+[PASS] T03: 17 = 8 + 9; Silver=2851.10, Gold=2851.10; serving=1400.60
+[PASS] T04: ingest lần 2=SKIPPED_DUPLICATE; số bản raw=1; giống hệt={'silver': True, 'gold': True, 'rejects': True}
+[PASS] T05: {'thiếu input': 'exit=1 bước=ingest', 'config hỏng': 'exit=1 bước=config', 'input bị sửa': 'exit=1 bước=ingest', 'tổng tiền lệch sau khi ghi Gold': 'exit=1 bước=build'}; bản đang phục vụ không đổi=True; serving vẫn đúng=True
+[PASS] T06: exit=0; giống hệt T01={'silver': True, 'gold': True, 'rejects': True}; con trỏ đúng=True; serving giống T01=True
+KẾT QUẢ: 6/6 PASS

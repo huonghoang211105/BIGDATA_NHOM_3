@@ -136,7 +136,7 @@ Hỏi: Test có làm hỏng dữ liệu thật không?
              ('T03', 'Reconciliation', '17 = 8 + 9; tổng tiền Silver = Gold = 2.851,10'),
              ('T04', 'Rerun', 'Không nhân đôi raw; Silver, Gold, rejects giống hệt'),
              ('T05', 'Fault', '4/4 lỗi: exit 1, log rõ; bản đang phục vụ không đổi'),
-             ('T06', 'Recovery', 'Khôi phục, chạy lại, kết quả giống hệt T01'),
+             ('T06', 'Recovery', 'Khôi phục, chạy lại giống hệt T01; manifest từ máy khác tự trỏ lại đúng'),
              ('T03-full', 'PaySim thật', '152 nhóm × 4 KPI khớp bản tính lại không dùng Spark'),
              ('T04-full', 'PaySim thật', f'2 lần chạy {rows_in} dòng giống hệt')]
     table(s[2], 0.65, 2.45, [1.2, 1.9, 7.8, 1.1], [['ID', 'Test', 'Thực đo', 'Kết quả']] +
@@ -170,26 +170,26 @@ Kết quả CP4 và CP5 đo phạm vi khác, không cộng dồn với số này
         ('Kết quả trước, phạm vi khác: ', 'CP4 kiểm trùng 1,14×; CP5 truy vấn 1 ngày, CSV → Parquet 5,47×.')], size=13)
 
     # 5. Readiness
-    prepare(s[4], 'Chạy thông, test đạt, không có P0. Còn 3 việc P1 trước khi gọi là READY', """
-Nói: Nhóm tự đánh giá CONDITIONAL. Ba việc còn lại không chặn demo nhưng phải xong trước bảo vệ.
+    prepare(s[4], 'Chạy thông, test đạt, không có P0. Còn 1 việc P1 trước khi gọi là READY', """
+Nói: Nhóm tự đánh giá CONDITIONAL. Còn một việc: thống nhất cách gọi "thời gian thực" với giảng viên. Việc này không chặn demo.
 
 Hỏi: Làm sao biết evidence đúng với code nộp?
 Đáp: Mỗi run ghi code_sha256. Tính lại trên commit nộp bằng lệnh ở README mục 10.4 rồi so.
 Phân công là đề xuất theo vai trò trong README, nhóm cần xác nhận.
 """, [('Status', [('CONDITIONAL. ', f'{passed}/{len(tests)} test PASS, chạy end-to-end trên {rows_in} dòng.')]),
-      ('Risk', [('P1: ', 'evidence chạy trước khi commit (I01); mới chạy trên một máy (I02); tên đề tài ghi '
-                 '"thời gian thực" nhưng hệ thống là batch (I03).')]),
+      ('Risk', [('P1: ', 'tên đề tài ghi "thời gian thực" nhưng hệ thống là batch (I03).'),
+                ('P2: ', 'runtime dao động 41–95 s trên cùng máy, chưa rõ nguyên nhân (I04).')]),
       ('Handover', ['github.com/huonghoang211105/BIGDATA_NHOM_3, README mục 10.',
-                    'Fixture 17 dòng kèm repo, chạy được không cần tải PaySim.']),
-      ('Next action', ['Commit (Hương, khi nộp). Chạy trên máy khác (Dương, trước B15).']),
+                    'Máy thứ hai: test 6/6 PASS, PaySim đầy đủ chạy xong, kết quả trùng.']),
+      ('Next action', ['Hỏi giảng viên về I03 (Hương). Chạy lại bản mới trên máy thứ hai (Dương). Trước B15.']),
       ('Final demo', ['Chạy fixture, hỏi ngày 17, xem --status. Dự phòng: log ghi sẵn, nói rõ không phải live.'])])
 
     # 6. Next action
     prepare(s[5], 'Phân công đề xuất theo vai trò, nhóm xác nhận và điền ngày', """
 Chốt với giảng viên: cách gọi "thời gian thực" trong tên đề tài, và ngày hoàn thành từng việc.
 Mỗi thành viên cần tự chạy được ba lệnh demo.
-""", [('Việc 1 (P1)', [('Hương, khi nộp: ', 'commit, gắn tag checkpoint-6, đối chiếu code_sha256.'),
-                       ('Dương, trước B15: ', 'clone trên máy khác, test_e2e.py phải đạt 6/6.')]),
+""", [('Việc 1 (P1)', [('Hương, trước B15: ', 'thống nhất với giảng viên cách gọi "thời gian thực" (I03).'),
+                       ('Dương, trước B15: ', 'pull bản mới trên máy thứ hai, chạy lại test phải đạt 6/6.')]),
       ('Việc 2', [('Dũng, trước B15: ', 'tìm nguyên nhân runtime dao động (I04), chạy lại test --full.'),
                   ('Hằng My, trước B15: ', 'rà quy tắc chất lượng, chuẩn bị hỏi đáp về khóa và rejects.')]),
       ('Demo cuối kỳ', ['1. run_pipeline.py với fixture   2. serve.py --day 17   3. --status   4. giải thích T05',

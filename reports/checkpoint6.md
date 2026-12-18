@@ -4,7 +4,7 @@
 |---|---|
 | Nhóm / thành viên | Nhóm 3: Hoàng Thị Diệu Hương, Nguyễn Thị Hằng My, Nguyễn Hoàng Dương, Thân Văn Dũng |
 | Đề tài | Phát hiện gian lận tài chính trên PaySim |
-| Commit | Nền `4a4e7f2` cộng code CP6 lúc chạy chưa commit. `code_sha256` = `37976b4d7dee…`. Commit nộp: TODO |
+| Commit | Commit mới nhất của nhánh `main`. Test và hai run ở mục B có `code_sha256` = `1b2a662152ba…`; đối chiếu bằng lệnh ở README mục 10.4 |
 | Snapshot | SHA-256 `16910f90…4eea6b`, 493.534.783 bytes, 6.362.620 dòng |
 | Test | **8/8 PASS**: [test-results.csv](test-results.csv) |
 | Trạng thái | **CONDITIONAL**, điều kiện ở mục E |
@@ -50,16 +50,16 @@ python src/serve.py --day 17          # truy vấn nghiệp vụ
 
 | Mục | Kết quả |
 |---|---|
-| Run ID | `20261218T011417Z_a12fdc13`, chạy lại `20261218T011524Z_ba115de0` |
+| Run ID | `20261218T024117Z_447290b7`, chạy lại `20261218T024205Z_904ab2e0` |
 | Input | 6.362.620 dòng; nhận 6.362.620, loại 0 |
 | Gold | 152 dòng; tổng tiền 1.144.392.944.759,77; 8.213 gian lận; tiền gian lận 12.056.415.427,84 |
-| Evidence | [run.json, quality.json, serving](../evidence/checkpoint6/runs/20261218T011417Z_a12fdc13/) |
+| Evidence | [run.json, quality.json, serving](../evidence/checkpoint6/runs/20261218T024117Z_447290b7/) |
 
 **Câu hỏi: trong ngày 17, loại giao dịch nào gây thiệt hại gian lận lớn nhất?** Chuyển tiền, 320.910.321,62 (160 vụ). Rút tiền gần bằng: 316.018.128,53 (160 vụ). Ba loại còn lại không có gian lận.
 
 ## C. Tests
 
-Lệnh: `python tests/test_e2e.py --full`. Test gọi đúng các lệnh ở mục B. T01–T06 chạy trong sandbox với [fixture 17 dòng](../data/fixtures/transactions.csv) do nhóm tự viết, kết quả kỳ vọng [tính tay](../data/fixtures/expected.json). Log: [`evidence/checkpoint6/tests/20261218T011216Z/`](../evidence/checkpoint6/tests/20261218T011216Z/).
+Lệnh: `python tests/test_e2e.py --full`. Test gọi đúng các lệnh ở mục B. T01–T06 chạy trong sandbox với [fixture 17 dòng](../data/fixtures/transactions.csv) do nhóm tự viết, kết quả kỳ vọng [tính tay](../data/fixtures/expected.json). Log: [`evidence/checkpoint6/tests/20261218T023916Z/`](../evidence/checkpoint6/tests/20261218T023916Z/).
 
 | ID | Kỳ vọng | Thực đo | Kết quả |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Lệnh: `python tests/test_e2e.py --full`. Test gọi đúng các lệnh ở m�
 | T03 Reconciliation | 17 = 8 + 9; tiền Silver = Gold; tiền gian lận serving = 1.400,60 | 17 = 8 + 9; 2.851,10 = 2.851,10; 1.400,60 | PASS |
 | T04 Rerun | Không tạo thêm raw; ba bảng giống hệt lần 1 | `SKIPPED_DUPLICATE`, 1 bản raw; `exceptAll` hai chiều = 0 dòng | PASS |
 | T05 Fault | Lỗi rõ, không công bố output sai | 4/4 lỗi: exit 1, log nêu bước và lý do; bản đang phục vụ không đổi byte nào | PASS |
-| T06 Recovery | Khôi phục, chạy lại, giống T01 | Exit 0; ba bảng giống hệt T01, truy vấn serving trả kết quả giống T01 | PASS |
+| T06 Recovery | Khôi phục, chạy lại, giống T01 | Exit 0; ba bảng và truy vấn serving giống T01. Manifest trỏ tới raw của máy khác: tự trỏ lại, exit 0 | PASS |
 | T03-full | PaySim thật: 152 nhóm × 4 KPI bằng bản tính lại từ CSV không dùng Spark | 0/152 nhóm lệch; so với CP3: 50 nhóm, 0 ô khác | PASS |
 | T04-full | PaySim thật: hai lần chạy giống hệt | Silver, Gold, rejects giống hệt | PASS |
 
@@ -96,6 +96,8 @@ Tiền dùng `DECIMAL(20,2)` nên so bằng tuyệt đối, không cần toleran
 - **Mức lợi nhỏ.** Bản mới nhanh hơn ở cả 5 vòng, nhưng khoảng min–max của hai bên chồng nhau (44,6–49,5 và 41,0–45,9).
 - **Quyết định: KEEP**, vì kết quả không đổi và chỉ thêm vài dòng code. Không coi đây là cải thiện lớn.
 
+Benchmark chạy trước khi sửa I09 (`code_sha256` = `37976b4d7dee…`). Bản sửa chỉ đụng cách cập nhật manifest khi ingest gặp bản trùng, không đụng phần xử lý dữ liệu.
+
 Từng lần đo: [benchmark-checkpoint6.csv](benchmark-checkpoint6.csv), [summary.json](../evidence/checkpoint6/bench_20261218T010146Z/summary.json).
 
 Hai kết quả đã có từ trước, đo ở phạm vi khác nên không cộng dồn với số trên:
@@ -107,19 +109,20 @@ Hai kết quả đã có từ trước, đo ở phạm vi khác nên không cộ
 
 **Monitoring.** Mỗi lần chạy, kể cả lỗi, ghi một dòng vào `pipeline_runs.jsonl`: run ID, thời gian, config, `code_sha256`, snapshot, số dòng nhận và loại, thời gian từng bước, trạng thái, bước lỗi và lý do. Lệnh xem nhanh: `python src/run_pipeline.py --status`.
 
-- Log thật: [`logs/pipeline_runs.jsonl`](../logs/pipeline_runs.jsonl) (PaySim), [log của test](../evidence/checkpoint6/tests/20261218T011216Z/pipeline_runs.jsonl) (có cả run FAILED).
+- Log thật: [`logs/pipeline_runs.jsonl`](../logs/pipeline_runs.jsonl) (PaySim), [log của test](../evidence/checkpoint6/tests/20261218T023916Z/pipeline_runs.jsonl) (có cả run FAILED).
 - Freshness: `--status` in thời gian từ lần công bố gần nhất. PaySim là file tĩnh nên con số này đo độ mới của lần chạy, không phải của giao dịch.
-- **Bất thường quan sát được:** hai lần chạy sau benchmark mất 64,9 và 94,7 s, so với 41–50 s khi benchmark. Cùng code và dữ liệu, kết quả vẫn đúng, chưa rõ nguyên nhân (I04). Vì vậy chỉ so các lần đo xen kẽ trong cùng một phiên.
+- **Bất thường quan sát được:** hai lần chạy sau benchmark mất 64,9 và 94,7 s, lần chạy lại mất 47,0 và 62,6 s, so với 41–50 s khi benchmark. Cùng code và dữ liệu, kết quả vẫn đúng, chưa rõ nguyên nhân (I04). Vì vậy chỉ so các lần đo xen kẽ trong cùng một phiên.
 
 ## E. Readiness
 
-**CONDITIONAL.** Pipeline chạy thông, test đạt, không có P0. Chuyển READY khi xong ba việc P1:
+**CONDITIONAL.** Pipeline chạy thông, test đạt, không có P0. Chuyển READY khi xong việc P1 cuối cùng là I03:
 
 | Issue | Việc | Test xác nhận |
 |---|---|---|
-| I01 | Commit code CP6 | `code_sha256` tính lại trùng với evidence |
-| I02 | Một thành viên khác chạy từ bản clone trên máy khác | `python tests/test_e2e.py` → 6/6 PASS |
-| I03 | Thống nhất với giảng viên cách gọi "thời gian thực" vì hệ thống là batch | Tên đề tài khớp kiến trúc |
+| I01, xong | Commit code CP6 | `code_sha256` tính lại trùng với evidence |
+| I02, xong | Chạy trên máy thứ hai (Python 3.12.10, Java 17.0.12) | Fixture [6/6 PASS](../evidence/checkpoint6/tests/may_thu_hai_20261218T021916Z.txt); [PaySim đầy đủ](../evidence/checkpoint6/tests/may_thu_hai_paysim_day_du.txt) SUCCESS, 67,6 s, 5 ngày thiệt hại nhiều nhất trùng từng số |
+| I09, xong | Sửa lỗi lộ ra khi chạy trên máy thứ hai: `manifest.json` trong Git trỏ tới raw của máy khác | Ca mới trong T06, PASS |
+| I03, còn mở | Thống nhất với giảng viên cách gọi "thời gian thực" vì hệ thống là batch | Tên đề tài khớp kiến trúc |
 
 Đầy đủ: [issue-log.md](issue-log.md). Hướng dẫn chạy: [README mục 10](../README.md). Dữ liệu mẫu: fixture do nhóm tự viết; PaySim theo giấy phép CC BY-SA 4.0.
 
@@ -129,8 +132,8 @@ Phân công là đề xuất theo vai trò trong README, nhóm xác nhận và �
 
 | Việc | Người | Hạn | Test xác nhận |
 |---|---|---|---|
-| Commit, gắn tag `checkpoint-6`, đối chiếu `code_sha256` | Hương | Ngay khi nộp | I01 |
-| Clone và chạy trên máy khác | Dương | Trước B15 | I02 |
+| Hỏi giảng viên về cách gọi "thời gian thực" | Hương | Trước B15 | I03 |
+| Pull bản đã sửa I09, chạy lại trên máy thứ hai | Dương | Trước B15 | 6/6 PASS; `run_pipeline.py` exit 0 |
 | Chạy lại `test_e2e.py --full` trên commit cuối | Dũng | Trước B15 | 8/8 PASS |
 | Rà quy tắc chất lượng, chuẩn bị trả lời về khóa và rejects | Hằng My | Trước B15 | T02, T03 |
 
@@ -146,5 +149,5 @@ Phân công là đề xuất theo vai trò trong README, nhóm xác nhận và �
 ## Exit ticket
 
 - **Đã chứng minh:** run lỗi không làm hỏng kết quả đang phục vụ, kể cả khi lỗi xảy ra sau lúc ghi Gold (T05).
-- **Rủi ro còn lại:** pipeline CP6 mới chạy trên một máy (I02).
-- **Việc tiếp theo:** commit và đối chiếu `code_sha256` (Hương, ngay khi nộp).
+- **Rủi ro còn lại:** tên đề tài ghi "thời gian thực" nhưng hệ thống là batch (I03).
+- **Việc tiếp theo:** thống nhất cách gọi với giảng viên (Hương, trước B15).

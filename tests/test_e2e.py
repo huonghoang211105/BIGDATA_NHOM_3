@@ -185,6 +185,10 @@ def fixture_tests():
     r6 = pipeline('T06_recovery', good, logs)
     days6 = answer('T06_serve_top_days', good, '--top-days')
     latest = C.load(storage / 'latest.json')['build_id']
+    # Giống khi pull Git về: manifest.json trỏ tới bản raw chỉ có trên máy khác.
+    manifest = BOX / 'metadata' / 'manifest.json'
+    C.save(manifest, {**C.load(manifest), 'destination': f'{C.rel(BOX)}/raw/may_khac/input.csv'})
+    r7 = pipeline('T06_foreign_manifest', good, logs)
     raw_files = len(list((BOX / 'raw').rglob('input.csv')))
     shutil.copyfile(logs / 'pipeline_runs.jsonl', EVIDENCE / 'pipeline_runs.jsonl')
 
@@ -236,11 +240,13 @@ def fixture_tests():
                *(r['log'] for r, _ in faults.values()), 'T05_serve_after_faults.log', 'pipeline_runs.jsonl')
 
         same6 = {t: C.same_rows(one[t], df) for t, df in tables(spark, r6).items()} if r6['exit'] == 0 else {}
-        record('T06', 'Dũng', 'Khôi phục input, chạy lại exit 0; kết quả giống hệt T01; latest.json trỏ bản mới',
+        record('T06', 'Dũng', 'Khôi phục input, chạy lại exit 0; kết quả giống hệt T01; latest.json trỏ bản mới. '
+               'Manifest trỏ tới raw của máy khác: pipeline tự trỏ lại bản trên máy này',
                f'exit={r6["exit"]}; giống hệt T01={same6}; con trỏ đúng={latest == r6["run_id"]}; '
-               f'serving giống T01={days6 == days1}',
-               bool(same6) and all(same6.values()) and latest == r6['run_id'] and days6 == days1,
-               r6['log'], 'T06_serve_top_days.log')
+               f'serving giống T01={days6 == days1}; manifest của máy khác: exit={r7["exit"]}',
+               bool(same6) and all(same6.values()) and latest == r6['run_id'] and days6 == days1
+               and r7['exit'] == 0 and r7['total_amount'] == r1['total_amount'],
+               r6['log'], 'T06_serve_top_days.log', r7['log'])
     finally:
         spark.stop()
 

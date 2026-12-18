@@ -1,18 +1,18 @@
 {
-  "run_id": "20261218T011524Z_ba115de0",
-  "started_at": "2026-12-18T01:15:24.007141+00:00",
+  "run_id": "20261218T024117Z_447290b7",
+  "started_at": "2026-12-18T02:41:17.924361+00:00",
   "status": "SUCCESS",
   "config": "config/pipeline.json",
-  "code_sha256": "37976b4d7dee8d07923835a16960e9f952de2c352542c7ec27d15a8dd05e11ca",
+  "code_sha256": "1b2a662152ba8b9de059190d1a0f7ad97486ec380537f3851a3e9c81dc0c27ef",
   "stages_sec": {
-    "config": 0.003,
-    "ingest": 0.897,
-    "verify_bronze": 0.57,
-    "spark_startup": 7.896,
-    "build": 77.784,
-    "fingerprint": 1.324,
-    "serving": 3.416,
-    "publish": 0.015
+    "config": 0.001,
+    "ingest": 0.55,
+    "verify_bronze": 0.468,
+    "spark_startup": 2.969,
+    "build": 37.965,
+    "fingerprint": 1.457,
+    "serving": 2.403,
+    "publish": 0.009
   },
   "config_values": {
     "source": "data/raw/paysim_data.csv",
@@ -37,7 +37,7 @@
   "raw_run_id": "20261216T155609Z_e5844d19",
   "ingested_at": "2026-12-16T15:56:09.732074+00:00",
   "environment": {
-    "git_commit": "4a4e7f28fe2adae3fd3c96eb5d8c370da7158e60",
+    "git_commit": "7f2db2a4f78af022bae2f012ec50a64ccd25ff12",
     "git_dirty": true,
     "spark": "3.5.9",
     "python": "3.11.9",
@@ -68,12 +68,12 @@
     "min_file_bytes": 7968,
     "max_file_bytes": 7968
   },
-  "output": "output/storage/20261218T011524Z_ba115de0",
+  "output": "output/storage/20261218T024117Z_447290b7",
   "rejects_by_reason": {},
   "gold_sha256": "938c3365d33baaab4e99d232b8bdf0d70ad4aa98dee4ac039f596b94ad1ad0f5",
   "silver_hash_sum": "18849207083533804390526",
-  "evidence": "evidence/checkpoint6/runs/20261218T011524Z_ba115de0",
+  "evidence": "evidence/checkpoint6/runs/20261218T024117Z_447290b7",
   "checks_passed": 19,
-  "finished_at": "2026-12-18T01:16:58.721974+00:00",
-  "runtime_sec": 94.711
+  "finished_at": "2026-12-18T02:42:04.920830+00:00",
+  "runtime_sec": 46.994
 }

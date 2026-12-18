@@ -262,11 +262,15 @@ def write_manifest(manifest_path, manifest_data):
 
 
 def repoint_manifest(dup, logger):
-    """Khi bỏ qua bản trùng: con trỏ trung tâm phải trỏ đúng snapshot vừa yêu cầu (vd nạp A, B rồi lại A)."""
+    """Khi bỏ qua bản trùng: con trỏ trung tâm phải trỏ đúng snapshot vừa yêu cầu và file có thật trên máy này.
+
+    Hai ca cần trỏ lại: nạp A, B rồi lại A; hoặc manifest.json pull từ Git trỏ tới bản raw của máy khác.
+    """
     if CENTRAL_MANIFEST.is_file():
         with CENTRAL_MANIFEST.open(encoding="utf-8") as f:
-            if json.load(f).get("sha256") == dup["sha256"]:
-                return
+            current = json.load(f)
+        if current.get("sha256") == dup["sha256"] and from_repo_rel(current.get("destination") or "").is_file():
+            return
     write_manifest(CENTRAL_MANIFEST, {**dup, "run_manifest": f"{dup['run_dir']}/manifest.json"})
     logger.info(f"Đã cập nhật con trỏ: {to_repo_rel(CENTRAL_MANIFEST)}")
 
