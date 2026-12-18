@@ -1,0 +1,11 @@
+Console của python tests/test_e2e.py trên máy thứ hai sau khi sửa lỗi I09, chép từ màn hình do thành viên nhóm gửi (lược cảnh báo Spark).
+Log đầy đủ nằm trên máy đó: evidence/checkpoint6/tests/20261218T025434Z
+
+Python 3.12.10; PySpark 3.5.9; Java (PATH): java version "17.0.12" 2024-07-16 LTS
+[PASS] T01: Gold khớp=True; serving ngày khớp=True; tổng tiền=2851.10
+[PASS] T02: 9 dòng rejects đúng 7 loại lý do; sai kiểu: exit=1, bước=build
+[PASS] T03: 17 = 8 + 9; Silver=2851.10, Gold=2851.10; serving=1400.60
+[PASS] T04: ingest lần 2=SKIPPED_DUPLICATE; số bản raw=1; Silver, Gold, rejects giống hệt
+[PASS] T05: 4 lỗi đều exit=1; bản đang phục vụ không đổi=True; serving vẫn đúng=True
+[PASS] T06: exit=0; giống hệt T01; con trỏ đúng=True; serving giống T01=True; manifest của máy khác: exit=0
+KẾT QUẢ: 6/6 PASS

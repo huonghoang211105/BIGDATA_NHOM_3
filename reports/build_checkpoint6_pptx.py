@@ -181,7 +181,7 @@ Phân công là đề xuất theo vai trò trong README, nhóm cần xác nhận
                 ('P2: ', 'runtime dao động 41–95 s trên cùng máy, chưa rõ nguyên nhân (I04).')]),
       ('Handover', ['github.com/huonghoang211105/BIGDATA_NHOM_3, README mục 10.',
                     'Máy thứ hai: test 6/6 PASS, PaySim đầy đủ chạy xong, kết quả trùng.']),
-      ('Next action', ['Hỏi giảng viên về I03 (Hương). Chạy lại bản mới trên máy thứ hai (Dương). Trước B15.']),
+      ('Next action', ['Hỏi giảng viên về I03 (Hương). Chạy thử demo trên máy dự phòng (Dương). Trước B15.']),
       ('Final demo', ['Chạy fixture, hỏi ngày 17, xem --status. Dự phòng: log ghi sẵn, nói rõ không phải live.'])])
 
     # 6. Next action
@@ -189,7 +189,7 @@ Phân công là đề xuất theo vai trò trong README, nhóm cần xác nhận
 Chốt với giảng viên: cách gọi "thời gian thực" trong tên đề tài, và ngày hoàn thành từng việc.
 Mỗi thành viên cần tự chạy được ba lệnh demo.
 """, [('Việc 1 (P1)', [('Hương, trước B15: ', 'thống nhất với giảng viên cách gọi "thời gian thực" (I03).'),
-                       ('Dương, trước B15: ', 'pull bản mới trên máy thứ hai, chạy lại test phải đạt 6/6.')]),
+                       ('Dương, trước B15: ', 'chạy thử trọn demo trên máy thứ hai để làm máy dự phòng.')]),
       ('Việc 2', [('Dũng, trước B15: ', 'tìm nguyên nhân runtime dao động (I04), chạy lại test --full.'),
                   ('Hằng My, trước B15: ', 'rà quy tắc chất lượng, chuẩn bị hỏi đáp về khóa và rejects.')]),
       ('Demo cuối kỳ', ['1. run_pipeline.py với fixture   2. serve.py --day 17   3. --status   4. giải thích T05',

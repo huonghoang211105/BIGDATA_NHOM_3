@@ -12,6 +12,6 @@ Người phụ trách là đề xuất theo vai trò trong README, nhóm xác nh
 | I06 | P2 | Config chốt sẵn SHA-256 và số đối soát, nên mỗi snapshot mới phải cập nhật `config/pipeline.json` bằng tay | Hằng My | Sau B15 | Không chặn demo; ghi ở mục giới hạn | ACCEPTED |
 | I07 | P1 | Ingest gặp bản trùng thì bỏ qua nhưng không cập nhật `manifest.json`, nên nạp A, B rồi lại A thì con trỏ vẫn ở B | Dương | Xong | Benchmark chạy với `metadata_dir` trống trên raw đã có: 12/12 lần SUCCESS | FIXED |
 | I08 | P1 | `latest.json` được ghi đè trực tiếp, hỏng giữa chừng thì serving không đọc được | Dũng | Xong | `run_pipeline.py` ghi file tạm rồi `os.replace`; T05 xác nhận run lỗi không đổi con trỏ | FIXED |
-| I09 | P1 | `manifest.json` trong Git trỏ tới bản raw của máy khác. Máy đã có raw riêng thì ingest bỏ qua bản trùng nhưng không trỏ lại, nên dừng ở `verify_bronze`. Gặp trên máy thứ hai (run `20261218T023059Z_a958cf64`) | Dương | Xong | Ingest kiểm file raw có thật trước khi giữ con trỏ; ca `T06_foreign_manifest` PASS | FIXED |
+| I09 | P1 | `manifest.json` trong Git trỏ tới bản raw của máy khác. Máy đã có raw riêng thì ingest bỏ qua bản trùng nhưng không trỏ lại, nên dừng ở `verify_bronze`. Gặp trên máy thứ hai (run `20261218T023059Z_a958cf64`) | Dương | Xong | Ingest kiểm file raw có thật trước khi giữ con trỏ; ca `T06_foreign_manifest` PASS trên cả hai máy | FIXED |
 
 P0: không có.
