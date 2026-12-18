@@ -1,0 +1,15 @@
+2026-12-18 09:42:05,869 [INFO] ============================================================
+2026-12-18 09:42:05,869 [INFO] BẮT ĐẦU JOB INGESTION DỮ LIỆU PAYSIM
+2026-12-18 09:42:05,869 [INFO] Run ID: 20261218T024205Z_e5a93deb
+2026-12-18 09:42:05,869 [INFO] Nguồn: data/raw/paysim_data.csv
+2026-12-18 09:42:05,869 [INFO] Đích dự kiến: data/raw/paysim/ingest_date=2026-12-18/run_20261218T024205Z_e5a93deb/paysim_data.csv
+2026-12-18 09:42:05,869 [INFO] Log: logs/ingest_20261218T024205Z_e5a93deb.txt
+2026-12-18 09:42:05,869 [INFO] ============================================================
+2026-12-18 09:42:05,869 [INFO] snapshot_sha256 kỳ vọng (metadata/source.json): 16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b
+2026-12-18 09:42:05,869 [INFO] Quality gate trên file nguồn:
+2026-12-18 09:42:05,869 [INFO]   - Tồn tại, 493,534,783 bytes > 0, header 11 cột PaySim: OK
+2026-12-18 09:42:06,268 [INFO]   - SHA-256 16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b khớp snapshot_sha256: OK
+2026-12-18 09:42:06,268 [INFO] SKIPPED_DUPLICATE: trùng snapshot với run 20261216T155609Z_e5844d19
+2026-12-18 09:42:06,268 [INFO] Raw hiện có: data/raw/paysim/ingest_date=2026-12-16/run_20261216T155609Z_e5844d19/paysim_data.csv (không copy, không tạo thư mục mới)
+2026-12-18 09:42:06,270 [INFO] Đã append lịch sử: metadata/ingest_history.jsonl
+2026-12-18 09:42:06,270 [INFO] KẾT QUẢ: SKIPPED_DUPLICATE (run_id=20261218T024205Z_e5a93deb)

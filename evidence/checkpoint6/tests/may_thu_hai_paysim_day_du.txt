@@ -1,0 +1,16 @@
+Console trên máy thứ hai, chép từ màn hình do thành viên nhóm gửi. Code lúc chạy: trước khi sửa lỗi I09.
+
+$ python src/serve.py --top-days
+Gold: output/storage/20261218T023159Z_512082b2/gold | snapshot 16910f90577b
+|day_index|txn_count|fraud_count|fraud_amount|fraud_rate_pct|
+|17       |425766   |320        |636928450.15|0.075159      |
+|18       |20999    |268        |544666009.37|1.276251      |
+|29       |54890    |260        |501946774.66|0.473675      |
+|30       |11287    |268        |497002529.51|2.374413      |
+|19       |11300    |256        |460728183.88|2.265487      |
+
+$ python src/run_pipeline.py --status        (hai dòng đầu là log của máy thứ nhất, có sẵn trong Git)
+20261218T011417Z_a12fdc13  SUCCESS      64.9    6362620        0
+20261218T011524Z_ba115de0  SUCCESS      94.7    6362620        0
+20261218T023059Z_a958cf64  FAILED        0.6          -        -  verify_bronze: FileNotFoundError (lỗi I09)
+20261218T023159Z_512082b2  SUCCESS      67.6    6362620        0
