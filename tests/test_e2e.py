@@ -5,7 +5,7 @@
 
 Sandbox: output/cp6_tests/<phiên>/ (ngoài Git). Không đụng data/raw, metadata/ hay output/storage khi không có
 --full. Kết quả: reports/test-results.csv (chỉ ghi khi có --full); log từng bước: evidence/checkpoint6/tests/<phiên>/.
-Exit 0 chỉ khi mọi test PASS. Test không chạy được vì bước trước hỏng thì ghi BLOCKED.
+Exit 0 chỉ khi mọi test PASS; exit 2 khi máy thiếu Java, PySpark hoặc winutils (in rõ thiếu gì). Test không chạy được vì bước trước hỏng thì ghi BLOCKED.
 """
 import argparse
 from collections import Counter
@@ -22,7 +22,6 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 import storage_common as C  # noqa: E402
-import storage_pipeline as P  # noqa: E402
 
 SESSION = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 BOX = C.ROOT / 'output' / 'cp6_tests' / SESSION
@@ -30,6 +29,50 @@ EVIDENCE = C.ROOT / 'evidence' / 'checkpoint6' / 'tests' / SESSION
 FIXTURES = C.ROOT / 'data' / 'fixtures'
 EXPECTED = C.load(FIXTURES / 'expected.json')
 RESULTS = []
+
+
+def preflight():
+    """Kiểm môi trường trước khi test. Trả về danh sách thứ còn thiếu kèm cách sửa."""
+    problems = []
+    print(f'Python {sys.version.split()[0]}: {sys.executable}')
+    if not (3, 8) <= sys.version_info[:2] <= (3, 12):
+        problems.append('Python phải từ 3.8 đến 3.12 (nhóm đã chạy 3.11 và 3.12). Tạo lại .venv bằng bản phù hợp.')
+    try:
+        import pyspark
+        print(f'PySpark {pyspark.__version__}')
+        if pyspark.__version__ != '3.5.9':
+            problems.append('Cần pyspark 3.5.9: python -m pip install -r requirements.txt')
+    except ImportError:
+        problems.append('Chưa có pyspark trong Python này. Bật .venv rồi chạy: python -m pip install -r requirements.txt')
+    C.prepare_env()
+    home = os.environ.get('JAVA_HOME')
+    java = str(Path(home) / 'bin' / 'java') if home else 'java'
+    try:
+        out = subprocess.run([java, '-version'], capture_output=True, text=True, errors='replace').stderr
+        print(f'Java ({home or "PATH"}): {out.splitlines()[0] if out else "?"}')
+        if 'version "17' not in out:
+            problems.append('Cần Java 17. Cài JDK 17 rồi đặt JAVA_HOME trỏ vào thư mục JDK đó.')
+    except OSError:
+        problems.append(f'Không chạy được Java (JAVA_HOME={home}). Cài JDK 17 rồi đặt JAVA_HOME (thư mục chứa bin).')
+    if os.name == 'nt':
+        hadoop = os.environ.get('HADOOP_HOME')
+        print(f'HADOOP_HOME: {hadoop}')
+        for name in ('winutils.exe', 'hadoop.dll'):
+            if not hadoop or not (Path(hadoop) / 'bin' / name).is_file():
+                problems.append(f'Thiếu {name}: chép vào D:\\hadoop\\bin, hoặc đặt HADOOP_HOME tới thư mục chứa bin\\{name}.')
+        # Spark nạp hadoop.dll qua PATH, kể cả khi HADOOP_HOME do người dùng tự đặt.
+        if hadoop and not shutil.which('hadoop.dll', path=os.environ['PATH']) and \
+                not any((Path(d) / 'hadoop.dll').is_file() for d in os.environ['PATH'].split(os.pathsep) if d):
+            problems.append('hadoop.dll không nằm trong PATH. Chạy: $env:PATH = "$env:HADOOP_HOME\\bin;$env:PATH"')
+    return problems
+
+
+def why(result, out):
+    """Lý do lỗi của một lệnh: lấy từ dòng RUN, không có thì lấy dòng lỗi cuối."""
+    if 'error' in result and result['error']:
+        return f'{result.get("failed_stage")}: {result["error"]}'
+    lines = [line.strip() for line in out.splitlines() if 'Error' in line or 'Exception' in line]
+    return lines[-1] if lines else 'xem log'
 
 
 def call(label, *command):
@@ -49,7 +92,11 @@ def pipeline(label, config, log_dir):
     """Chạy run_pipeline.py; kết quả lấy từ dòng RUN cuối cùng."""
     code, out, log = call(label, 'src/run_pipeline.py', '--config', C.rel(config), '--log-dir', C.rel(log_dir))
     lines = [line for line in out.splitlines() if line.startswith('RUN ')]
-    return {**(json.loads(lines[-1][4:]) if lines else {}), 'exit': code, 'log': log}
+    result = {**(json.loads(lines[-1][4:]) if lines else {}), 'exit': code, 'log': log}
+    if code:
+        result['why'] = why(result, out)
+        print(f'    lý do: {result["why"]}', flush=True)
+    return result
 
 
 def answer(label, config, *query):
@@ -102,10 +149,9 @@ def fixture_tests():
     r1 = pipeline('T01_run1', good, logs)
     days1, risk1 = answer('T01_serve_top_days', good, '--top-days'), answer('T01_serve_day1', good, '--day', '1')
     r2 = pipeline('T04_run2', good, logs)
-    ok = r1['exit'] == 0 and r2['exit'] == 0
-    if not ok:
+    if r1['exit'] or r2['exit']:
         for test in ('T01', 'T02', 'T03', 'T04', 'T05', 'T06'):
-            record(test, '', '', f'run1 exit={r1["exit"]}, run2 exit={r2["exit"]}', False, r1['log'], r2['log'],
+            record(test, '', '', f'run1 exit={r1["exit"]}, run2 exit={r2["exit"]}; {r1.get("why") or r2.get("why")}', False, r1['log'], r2['log'],
                    blocked=test != 'T01')
         return
 
@@ -201,6 +247,7 @@ def fixture_tests():
 
 def full_tests():
     """Chạy pipeline thật hai lần trên toàn bộ PaySim rồi đối chiếu độc lập."""
+    import storage_pipeline as P  # cần pyspark nên chỉ import sau preflight
     print('T03-full, T04-full: PaySim 6.362.620 dòng', flush=True)
     config, logs = C.ROOT / 'config' / 'pipeline.json', C.ROOT / 'logs'
     cfg = C.load(config)
@@ -237,6 +284,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--full', action='store_true', help='Chạy thêm trên toàn bộ PaySim.')
     args = parser.parse_args()
+    problems = preflight()
+    if problems:
+        print('\nMÔI TRƯỜNG CHƯA ĐỦ, chưa chạy test nào:')
+        for problem in problems:
+            print(f'  - {problem}')
+        return 2
     fixture_tests()
     if args.full:
         full_tests()

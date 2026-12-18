@@ -600,7 +600,15 @@ python -m pip install -r requirements.txt
 ```
 
 Trên Windows, đặt winutils ở `D:\hadoop\bin`. Nếu máy chưa có Java, đặt JDK 17 ở `D:\bigdata_tools\jdk-17*`.
-Script tự tìm hai chỗ này; để ở nơi khác thì đặt `HADOOP_HOME` và `JAVA_HOME`.
+Script tự tìm hai chỗ này. Nếu để ở nơi khác, đặt biến môi trường trong cửa sổ PowerShell trước khi chạy:
+
+```powershell
+$env:JAVA_HOME   = "C:\duong-dan\jdk-17"      # thư mục có bin\java.exe
+$env:HADOOP_HOME = "C:\duong-dan\hadoop"      # thư mục có bin\winutils.exe và bin\hadoop.dll
+$env:PATH        = "$env:JAVA_HOME\bin;$env:HADOOP_HOME\bin;$env:PATH"
+```
+
+`python tests/test_e2e.py` kiểm môi trường trước. Thiếu thứ gì thì in ra thứ đó kèm cách sửa, exit 2.
 
 ### 10.2. Chạy
 
