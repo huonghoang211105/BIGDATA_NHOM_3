@@ -1,0 +1,40 @@
+$ python src/run_pipeline.py --config output/cp6_tests/20270101T142544Z/config.json --log-dir output/cp6_tests/20270101T142544Z/logs
+
+##### [20270101T142633Z_9fe18805] config
+
+##### [20270101T142633Z_9fe18805] ingest
+2027-01-01 21:26:33,236 [INFO] ============================================================
+2027-01-01 21:26:33,236 [INFO] BẮT ĐẦU JOB INGESTION DỮ LIỆU PAYSIM
+2027-01-01 21:26:33,236 [INFO] Run ID: 20270101T142633Z_5033a3c6
+2027-01-01 21:26:33,236 [INFO] Nguồn: output/cp6_tests/20270101T142544Z/input.csv
+2027-01-01 21:26:33,237 [INFO] Đích dự kiến: output/cp6_tests/20270101T142544Z/raw/fixture/ingest_date=2027-01-01/run_20270101T142633Z_5033a3c6/input.csv
+2027-01-01 21:26:33,237 [INFO] Log: output/cp6_tests/20270101T142544Z/logs/ingest_20270101T142633Z_5033a3c6.txt
+2027-01-01 21:26:33,237 [INFO] ============================================================
+2027-01-01 21:26:33,237 [INFO] snapshot_sha256 kỳ vọng (metadata/source.json): 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+2027-01-01 21:26:33,237 [INFO] Quality gate trên file nguồn:
+2027-01-01 21:26:33,252 [INFO]   - Tồn tại, 1,020 bytes > 0, header 11 cột PaySim: OK
+2027-01-01 21:26:33,252 [ERROR] LỖI INGESTION (ValueError): SHA-256 không khớp snapshot_sha256 trong metadata/source.json.
+Thực tế : f14ac25ffaafe174144bc37e174e629b8311ca0bb2b2d6f1353ebb490f9201e8
+Kỳ vọng: 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+2027-01-01 21:26:33,252 [INFO] Đã append lịch sử: output/cp6_tests/20270101T142544Z/metadata/ingest_history.jsonl
+2027-01-01 21:26:33,253 [INFO] KẾT QUẢ: FAILED (run_id=20270101T142633Z_5033a3c6)
+
+INGESTION FAILED run_id=20270101T142633Z_5033a3c6: ValueError: SHA-256 không khớp snapshot_sha256 trong metadata/source.json.
+Thực tế : f14ac25ffaafe174144bc37e174e629b8311ca0bb2b2d6f1353ebb490f9201e8
+Kỳ vọng: 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+Xem log: output/cp6_tests/20270101T142544Z/logs/ingest_20270101T142633Z_5033a3c6.txt
+
+Traceback (most recent call last):
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 121, in run
+    record['ingest_status'] = timed('ingest', ingest, cfg, log_dir)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 112, in timed
+    value = function(*args)
+            ^^^^^^^^^^^^^^^
+  File "D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\src\run_pipeline.py", line 66, in ingest
+    raise RuntimeError(reason[-1] if reason else 'Ingest lỗi')
+RuntimeError: INGESTION FAILED run_id=20270101T142633Z_5033a3c6: ValueError: SHA-256 không khớp snapshot_sha256 trong metadata/source.json.
+
+RUN {"run_id": "20270101T142633Z_9fe18805", "status": "FAILED", "failed_stage": "ingest", "error": "RuntimeError: INGESTION FAILED run_id=20270101T142633Z_5033a3c6: ValueError: SHA-256 không khớp snapshot_sha256 trong metadata/source.json.", "ingest_status": null, "rows_in": null, "rows_accepted": null, "rows_rejected": null, "gold_rows": null, "total_amount": null, "fraud_count": null, "runtime_sec": 0.173, "output": null}
+
+exit code: 1

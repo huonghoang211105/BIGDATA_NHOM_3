@@ -1,0 +1,67 @@
+$ python src/run_pipeline.py --config output/cp6_tests/20270101T142544Z/config.json --log-dir output/cp6_tests/20270101T142544Z/logs
+
+##### [20270101T142616Z_a316b057] config
+
+##### [20270101T142616Z_a316b057] ingest
+2027-01-01 21:26:16,317 [INFO] ============================================================
+2027-01-01 21:26:16,317 [INFO] BẮT ĐẦU JOB INGESTION DỮ LIỆU PAYSIM
+2027-01-01 21:26:16,317 [INFO] Run ID: 20270101T142616Z_ff06317f
+2027-01-01 21:26:16,317 [INFO] Nguồn: output/cp6_tests/20270101T142544Z/input.csv
+2027-01-01 21:26:16,317 [INFO] Đích dự kiến: output/cp6_tests/20270101T142544Z/raw/fixture/ingest_date=2027-01-01/run_20270101T142616Z_ff06317f/input.csv
+2027-01-01 21:26:16,317 [INFO] Log: output/cp6_tests/20270101T142544Z/logs/ingest_20270101T142616Z_ff06317f.txt
+2027-01-01 21:26:16,318 [INFO] ============================================================
+2027-01-01 21:26:16,318 [INFO] snapshot_sha256 kỳ vọng (metadata/source.json): 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+2027-01-01 21:26:16,318 [INFO] Quality gate trên file nguồn:
+2027-01-01 21:26:16,319 [INFO]   - Tồn tại, 1,020 bytes > 0, header 11 cột PaySim: OK
+2027-01-01 21:26:16,320 [INFO]   - SHA-256 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67 khớp snapshot_sha256: OK
+2027-01-01 21:26:16,332 [INFO] SKIPPED_DUPLICATE: trùng snapshot với run 20270101T142545Z_19912a78
+2027-01-01 21:26:16,332 [INFO] Raw hiện có: output/cp6_tests/20270101T142544Z/raw/fixture/ingest_date=2027-01-01/run_20270101T142545Z_19912a78/input.csv (không copy, không tạo thư mục mới)
+2027-01-01 21:26:16,333 [INFO] Đã append lịch sử: output/cp6_tests/20270101T142544Z/metadata/ingest_history.jsonl
+2027-01-01 21:26:16,333 [INFO] KẾT QUẢ: SKIPPED_DUPLICATE (run_id=20270101T142616Z_ff06317f)
+
+SKIPPED_DUPLICATE run_id=20270101T142616Z_ff06317f destination=output/cp6_tests/20270101T142544Z/raw/fixture/ingest_date=2027-01-01/run_20270101T142545Z_19912a78/input.csv
+
+
+##### [20270101T142616Z_a316b057] verify_bronze
+[PASS] bronze: manifest SUCCESS: expected=SUCCESS actual=SUCCESS
+[PASS] bronze: SHA-256 file = config: expected=193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67 actual=193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+
+##### [20270101T142616Z_a316b057] spark_startup
+The system cannot find the path specified.
+Missing Python executable 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Scripts\python.exe', defaulting to 'D:\HOC\NAM 4\nam 4\Tai lieu gui SV\Tai lieu gui SV\code\big_data\BIGDATA_NHOM_3\.venv\Lib\site-packages\pyspark\bin\..' for SPARK_HOME environment variable. Please install Python or specify the correct Python executable in PYSPARK_DRIVER_PYTHON or PYSPARK_PYTHON environment variable to detect SPARK_HOME safely.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+##### [20270101T142616Z_a316b057] build
+
+=== BUILD 20270101T142616Z_a316b057 ===
+[PASS] dimension: khóa type duy nhất: expected=5 actual=5
+[PASS] bronze: số dòng = config: expected=17 actual=17
+[PASS] input = accepted + rejected: expected=17 actual=17
+[PASS] silver: tổng số null: expected=0 actual=0
+[PASS] silver: khóa (step,nameOrig,nameDest) duy nhất: expected=8 actual=8
+[PASS] gold: grain (day_index,type) duy nhất: expected=6 actual=6
+[PASS] gold: số dòng thiếu tên loại: expected=0 actual=0
+[PASS] gold: số nhóm = config: expected=6 actual=6
+[PASS] gold = silver: số giao dịch: expected=8 actual=8
+[PASS] gold = silver: tổng tiền: expected=2851.10 actual=2851.10
+[PASS] gold = silver: số gian lận: expected=4 actual=4
+[PASS] gold: tổng tiền = config: expected=2851.10 actual=2851.10
+[PASS] gold: số gian lận = config: expected=4 actual=4
+
+##### [20270101T142616Z_a316b057] fingerprint
+
+##### [20270101T142616Z_a316b057] serving
+[PASS] serving risk_by_type: có kết quả: expected=True actual=True
+[PASS] serving risk_by_type: khớp Silver: expected=True actual=True
+[PASS] serving top_fraud_days: có kết quả: expected=True actual=True
+[PASS] serving top_fraud_days: khớp Silver: expected=True actual=True
+
+##### [20270101T142616Z_a316b057] publish
+
+RUN {"run_id": "20270101T142616Z_a316b057", "status": "SUCCESS", "failed_stage": null, "error": null, "ingest_status": "SKIPPED_DUPLICATE", "rows_in": 17, "rows_accepted": 8, "rows_rejected": 9, "gold_rows": 6, "total_amount": "2851.10", "fraud_count": 4, "runtime_sec": 15.292, "output": "output/cp6_tests/20270101T142544Z/storage/20270101T142616Z_a316b057"}
+SUCCESS: The process with PID 1768 (child process of PID 5056) has been terminated.
+SUCCESS: The process with PID 5056 (child process of PID 20740) has been terminated.
+SUCCESS: The process with PID 20740 (child process of PID 28100) has been terminated.
+
+exit code: 0
