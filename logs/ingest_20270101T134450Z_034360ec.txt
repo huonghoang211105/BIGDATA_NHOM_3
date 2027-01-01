@@ -1,0 +1,15 @@
+2027-01-01 20:44:50,125 [INFO] ============================================================
+2027-01-01 20:44:50,125 [INFO] BẮT ĐẦU JOB INGESTION DỮ LIỆU PAYSIM
+2027-01-01 20:44:50,125 [INFO] Run ID: 20270101T134450Z_034360ec
+2027-01-01 20:44:50,125 [INFO] Nguồn: data/fixtures/transactions.csv
+2027-01-01 20:44:50,129 [INFO] Đích dự kiến: output/fixture/raw/fixture/ingest_date=2027-01-01/run_20270101T134450Z_034360ec/transactions.csv
+2027-01-01 20:44:50,129 [INFO] Log: logs/ingest_20270101T134450Z_034360ec.txt
+2027-01-01 20:44:50,129 [INFO] ============================================================
+2027-01-01 20:44:50,143 [INFO] snapshot_sha256 kỳ vọng (metadata/source.json): 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67
+2027-01-01 20:44:50,150 [INFO] Quality gate trên file nguồn:
+2027-01-01 20:44:50,162 [INFO]   - Tồn tại, 1,020 bytes > 0, header 11 cột PaySim: OK
+2027-01-01 20:44:50,162 [INFO]   - SHA-256 193a658afd5a6261f9193e88b62bc52a3f0a45c83dacb09853b05250d30ddb67 khớp snapshot_sha256: OK
+2027-01-01 20:44:50,174 [INFO] SKIPPED_DUPLICATE: trùng snapshot với run 20261218T005802Z_bb8fd4c1
+2027-01-01 20:44:50,174 [INFO] Raw hiện có: output/fixture/raw/fixture/ingest_date=2026-12-18/run_20261218T005802Z_bb8fd4c1/transactions.csv (không copy, không tạo thư mục mới)
+2027-01-01 20:44:50,181 [INFO] Đã append lịch sử: output/fixture/metadata/ingest_history.jsonl
+2027-01-01 20:44:50,181 [INFO] KẾT QUẢ: SKIPPED_DUPLICATE (run_id=20270101T134450Z_034360ec)
