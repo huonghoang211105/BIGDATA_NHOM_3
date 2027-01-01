@@ -4,7 +4,7 @@
 |---|---|
 | Nhóm / thành viên | Nhóm 3: Hoàng Thị Diệu Hương, Nguyễn Thị Hằng My, Nguyễn Hoàng Dương, Thân Văn Dũng |
 | Đề tài | Phát hiện gian lận tài chính trên PaySim |
-| Commit | Chạy trên nền `51e8fc7` cộng code CP5 lúc đó chưa commit (`git_dirty = true` trong `quality.json`). Commit nộp: TODO |
+| Commit | Chạy trên nền `512a0df` (evidence ghi mã cũ `51e8fc7`) cộng code CP5 lúc đó chưa commit (`git_dirty = true` trong `quality.json`). Commit nộp: TODO |
 | Snapshot | SHA-256 `16910f90…4eea6b`, 493.534.783 bytes, 6.362.620 dòng, raw run `20261216T155609Z_e5844d19` |
 | Trạng thái | **PASS 38/38** kiểm tra, test dữ liệu bẩn PASS |
 | Evidence | [build](../evidence/checkpoint5/20261216T161143Z_724c6696/), [benchmark](../evidence/checkpoint5/bench_20261216T162000Z/), [log](../evidence/checkpoint5/_logs/) |

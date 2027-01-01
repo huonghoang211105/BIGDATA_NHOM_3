@@ -6,7 +6,7 @@
 |---|---|
 | Tên nhóm / thành viên | Nhóm 3 / TODO: danh sách thành viên và vai trò CP2 |
 | Đề tài | Hệ thống phát hiện gian lận tài chính theo thời gian thực (Financial Fraud Detection on PaySim) |
-| Git commit / tag | Tag **`checkpoint-2`** trên branch `Jake-branch`; code chạy evidence: commit `1aa5272` (`evidence/checkpoint2/20261112T174903Z/00_commit.txt`) |
+| Git commit / tag | Tag **`checkpoint-2`** trên branch `Jake-branch`; code chạy evidence: commit `40b8c45` (evidence ghi mã cũ `1aa5272`) (`evidence/checkpoint2/20261112T174903Z/00_commit.txt`) |
 | Environment | Python 3.12.10, Java 17.0.20.1 (Temurin), Spark 3.5.9 (PySpark 3.5.9), Mode `local[*]` — Windows 11, `HADOOP_HOME=D:\hadoop` |
 | Data source | Kaggle `ealaxi/paysim1` (version 2), CC BY-SA 4.0; snapshot 493.534.783 bytes, 6.362.620 dòng, SHA-256 `16910f90…4eea6b` (`metadata/source.json`) |
 | Ingestion command | `python src/ingest_paysim.py --source data/raw/paysim_data.csv --dataset paysim --raw-root data/raw` |
@@ -24,7 +24,7 @@
 | Thành viên | TODO: nhóm xác nhận danh sách thành viên và vai trò cho CP2 (README đang ghi 4 thành viên) |
 | Đề tài | Hệ thống phát hiện gian lận tài chính theo thời gian thực (Financial Fraud Detection on PaySim) |
 | Branch | `Jake-branch` |
-| Commit code chạy evidence | `1aa5272` — feat(cp2): idempotent ingest, relative paths, run_id-matched logs (ghi trong `evidence/checkpoint2/20261112T174903Z/00_commit.txt`) |
+| Commit code chạy evidence | `40b8c45` (evidence ghi mã cũ `1aa5272`) — feat(cp2): idempotent ingest, relative paths, run_id-matched logs (ghi trong `evidence/checkpoint2/20261112T174903Z/00_commit.txt`) |
 | Commit nộp / tag | Commit "checkpoint-2: rerun env, ingestion, raw storage", tag **`checkpoint-2`** |
 | Tag sao lưu kết quả cũ | `backup/before-cp2-rerun` (chỉ ở local, trỏ tới `d99b28f`, giữ log chạy cũ) |
 | Evidence | [`evidence/checkpoint2/20261112T174903Z/`](../evidence/checkpoint2/20261112T174903Z/) |

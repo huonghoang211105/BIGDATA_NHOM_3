@@ -426,12 +426,12 @@ def main():
     r.h('12. Đóng góp của thành viên')
     r.table('Phân công và minh chứng', ['Thành viên', 'Phần phụ trách', 'Minh chứng trong repo'], [
         ['Hoàng Thị Diệu Hương', 'Pipeline Spark CP3, công cụ đo và tối ưu CP4, tổng hợp tài liệu',
-         'Commit eee6567, ae84592, d2b15a5; reports/checkpoint2–4.md'],
+         'Commit 69bfe00, 1c4e2d5, cd5105e; reports/checkpoint2–4.md'],
         ['Nguyễn Thị Hằng My', 'Schema, các phép biến đổi, quy tắc chất lượng', 'Phụ trách bài kiểm thử T02'],
         ['Nguyễn Hoàng Dương', 'Môi trường, nạp dữ liệu, kiểm manifest, chạy lại',
          'Commit 694f102, eccd48e, f3cbc2b; phụ trách T04, T05'],
         ['Thân Văn Dũng', 'Lưu trữ và truy vấn CP5, pipeline một lệnh và kiểm thử CP6',
-         'Commit 4a4e7f2, 28bb00e, aa67755; phụ trách T03, T06']], [4, 6.2, 5.8])
+         'Commit 42d9bbd, d094374, 5effb2b; phụ trách T03, T06']], [4, 6.2, 5.8])
     r.p('Chi tiết từng người nằm trong file reports/dong-gop-ca-nhan.md.')
 
     # Phụ lục

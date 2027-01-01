@@ -159,7 +159,7 @@ BIGDATA_NHOM_3/
 
 ## 3. Checkpoint 2 — Environment, Ingestion & Raw Storage
 
-Checkpoint 2 dựng môi trường tái tạo được và raw zone bất biến, có manifest + log truy vết. Lần chạy lại chính thức: code commit `1aa5272`, evidence [`evidence/checkpoint2/20261112T174903Z/`](evidence/checkpoint2/20261112T174903Z/), báo cáo [`reports/checkpoint2.md`](reports/checkpoint2.md).
+Checkpoint 2 dựng môi trường tái tạo được và raw zone bất biến, có manifest + log truy vết. Lần chạy lại chính thức: code commit `40b8c45`, evidence [`evidence/checkpoint2/20261112T174903Z/`](evidence/checkpoint2/20261112T174903Z/), báo cáo [`reports/checkpoint2.md`](reports/checkpoint2.md).
 
 ### 3.1. Môi trường đã kiểm chứng (theo `01_env_check.txt`)
 
@@ -238,7 +238,7 @@ data/raw/<dataset>/ingest_date=YYYY-MM-DD/run_<YYYYMMDDTHHMMSSZ>_<8 hex>/
 
 ## 4. Checkpoint 3 — Spark Batch Processing Pipeline
 
-Checkpoint 3 xây dựng và kiểm chứng toàn diện một pipeline xử lý dữ liệu theo lô (Batch Processing Pipeline) trên nền tảng Apache Spark. Lần chạy lại chính thức: code commit `eee6567`, run A `20261112T181257Z_65a10a1a`, run B `20261112T181605Z_058d2196`, báo cáo [`reports/checkpoint3.md`](reports/checkpoint3.md), tag `checkpoint-3`.
+Checkpoint 3 xây dựng và kiểm chứng toàn diện một pipeline xử lý dữ liệu theo lô (Batch Processing Pipeline) trên nền tảng Apache Spark. Lần chạy lại chính thức: code commit `69bfe00`, run A `20261112T181257Z_65a10a1a`, run B `20261112T181605Z_058d2196`, báo cáo [`reports/checkpoint3.md`](reports/checkpoint3.md), tag `checkpoint-3`.
 
 **Input đọc từ raw zone Checkpoint 2 qua `metadata/manifest.json`** (`config.json` → `"input_manifest"`): pipeline yêu cầu manifest `status = SUCCESS`, lấy `destination` (đường dẫn tương đối theo gốc repo), kiểm SHA-256 file = `manifest.sha256` = `config.expected_sha256`, và ghi lineage `raw_run_id` / `raw_manifest` / `input_path` vào `metrics.json`, `_SUCCESS.json`, `output/latest_success.json`.
 
@@ -409,7 +409,7 @@ Dữ liệu được trích xuất từ `metrics.json` của run A `20261112T181
   - Hadoop: `HADOOP_HOME=D:\hadoop` (`bin\winutils.exe`, `bin\hadoop.dll`).
   - Spark conf thực tế (`spark.conf.get`): `adaptive.enabled = true`, `shuffle.partitions = 200`, `autoBroadcastJoinThreshold = 10485760b`, `adaptive.coalescePartitions.enabled = true`.
   - Partitions: Input 8 partitions, Output 1 partition (1 file Parquet).
-- **Thời gian thực thi (Baseline Runtime, commit `eee6567`):**
+- **Thời gian thực thi (Baseline Runtime, commit `69bfe00`):**
   - **Run A:** `20261112T181257Z_65a10a1a` — **175,063 giây** (~2,92 phút).
   - **Run B:** `20261112T181605Z_058d2196` — **171,039 giây** (~2,85 phút).
   - *Phạm vi đo:* Toàn bộ pipeline đầu-cuối (kiểm tra băm, khởi động Spark, đọc schema FAILFAST, profile chất lượng dữ liệu, T1–T4, join, aggregate, ghi Parquet, đọc lại xác thực và xuất preview CSV); không gồm tắt Spark và chép evidence.
@@ -480,7 +480,7 @@ Dữ liệu được trích xuất từ `metrics.json` của run A `20261112T181
 - **Nếu rỗng:** 0 trùng. Kết quả chính xác, vì dòng trùng luôn cùng hash.
 - **Nếu khác rỗng (bước 2):** broadcast các hash, lọc input, rồi groupBy đủ 11 cột trên tập con.
 
-| Session `exp1` (xen kẽ, 5 run/bên) | Baseline `ae84592` | Optimized `d2b15a5` | Δ |
+| Session `exp1` (xen kẽ, 5 run/bên) | Baseline `1c4e2d5` | Optimized `cd5105e` | Δ |
 |---|---:|---:|---:|
 | Runtime median (min–max) | 154,751 s (149,459–162,640) | 135,565 s (130,144–138,536) | −19,186 s (−12,4 %), vượt max−min baseline 13,181 s |
 | Chặng profile_dup | 38,364 s | 17,366 s | −54,7 % |
@@ -510,8 +510,8 @@ python reports/build_checkpoint4_pptx.py   # cần: pip install python-pptx
 
 | Tag | Commit | Ý nghĩa |
 |---|---|---|
-| `checkpoint-4-baseline` | `ae84592` | Baseline: tooling đo + logic CP3 (mọi run baseline chạy từ tag này) |
-| `checkpoint-4-optimized` | `d2b15a5` | Đúng một thay đổi: kiểm trùng hash-prefilter |
+| `checkpoint-4-baseline` | `1c4e2d5` | Baseline: tooling đo + logic CP3 (mọi run baseline chạy từ tag này) |
+| `checkpoint-4-optimized` | `cd5105e` | Đúng một thay đổi: kiểm trùng hash-prefilter |
 | `checkpoint-4` | commit nộp cuối (nhánh `opt/hash-dedup-check`) | Optimized + evidence + báo cáo + chú thích tiếng Việt; code thực thi giống hệt `checkpoint-4-optimized` (AST check, smoke RERUN PASS: `evidence/checkpoint4/docs_vi/`) |
 
 Hai tag `checkpoint-4-baseline` / `checkpoint-4-optimized` không bao giờ bị di chuyển. Muốn chạy lại before/after:

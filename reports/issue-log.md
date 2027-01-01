@@ -4,7 +4,7 @@ Người phụ trách là đề xuất theo vai trò trong README, nhóm xác nh
 
 | ID | Mức | Mô tả / evidence | Người phụ trách | Hạn | Test xác nhận | Trạng thái |
 |---|---|---|---|---|---|---|
-| I01 | P1 | Evidence được tạo khi code CP6 chưa commit (`git_dirty = true`) | Hương | Xong | Bản clone sạch của `28bb00e` cho đúng `code_sha256` của evidence lúc đó. Sau khi sửa I09, evidence chạy lại với `1b2a662152ba…`; đối chiếu bằng README mục 10.4 | FIXED |
+| I01 | P1 | Evidence được tạo khi code CP6 chưa commit (`git_dirty = true`) | Hương | Xong | Bản clone sạch của `d094374` cho đúng `code_sha256` của evidence lúc đó. Sau khi sửa I09, evidence chạy lại với `1b2a662152ba…`; đối chiếu bằng README mục 10.4 | FIXED |
 | I02 | P1 | Pipeline CP6 mới chạy trên một máy | Dương | Xong | Máy thứ hai (Python 3.12.10, Java 17.0.12) đạt 6/6 PASS: `evidence/checkpoint6/tests/may_thu_hai_20261218T021916Z.txt`. PaySim đầy đủ cũng SUCCESS, kết quả trùng: `may_thu_hai_paysim_day_du.txt` | FIXED |
 | I03 | P1 | Tên đăng ký có "theo thời gian thực", hệ thống thực tế là batch. Slide, báo cáo và README của CP7 đã bỏ cụm này | Hương | Trước B15 | Giảng viên đồng ý với tên đã sửa | Chờ giảng viên xác nhận |
 | I04 | P2 | Runtime dao động trên cùng máy: 41–50 s lúc benchmark 18/12, 69–105 s ngày 28/12. Khi chậm thì mọi bước cùng chậm, kể cả băm file không dùng Spark, nên là tốc độ chung của máy. Thiếu RAM không giải thích được (`evidence/checkpoint7/tai_nguyen_may.csv`) | Dũng | Trước B15 | Đóng ứng dụng khác, cắm sạc, đặt chế độ nguồn hiệu năng cao, chạy lại 3 lần, ghi runtime | OPEN, đã thu hẹp nguyên nhân |

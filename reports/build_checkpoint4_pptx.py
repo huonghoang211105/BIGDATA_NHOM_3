@@ -117,7 +117,7 @@ def main():
     prs = Presentation(TEMPLATE)
     s1, s2, s3, s4, s5, s6 = prs.slides
 
-    set_lines(by_name(s1, 'Text 2'), ['Nhóm: Nhóm 3   •   Baseline commit: ae84592   •   Optimized commit: d2b15a5'])
+    set_lines(by_name(s1, 'Text 2'), ['Nhóm: Nhóm 3   •   Baseline commit: 1c4e2d5   •   Optimized commit: cd5105e'])
     set_lines(by_name(s1, 'Text 4'), ['MEDIAN RUNTIME', f'{vn(bm)} s → {vn(am)} s'])
     set_lines(by_name(s1, 'Text 6'), ['SPEEDUP', f'{vn(-d_rt / bm * 100)} % ({vn(bm / am, 2)}×)'])
     set_lines(by_name(s1, 'Text 8'), ['CORRECTNESS', f'PASS ({n_ok}/{corr["checks_total"]} checks)'])

@@ -5,10 +5,10 @@ Mở một commit bằng `git show <mã>`.
 
 | Thành viên | Tài khoản Git | Phần phụ trách | Minh chứng |
 |---|---|---|---|
-| Hoàng Thị Diệu Hương (nhóm trưởng) | `huonghoang211105` | Pipeline Spark CP3, công cụ đo và tối ưu CP4, tổng hợp tài liệu | Commit `1aa5272`, `eee6567`, `ae84592`, `d2b15a5`, `a3ac9d9`; phụ trách T01 |
+| Hoàng Thị Diệu Hương (nhóm trưởng) | `huonghoang211105` | Pipeline Spark CP3, công cụ đo và tối ưu CP4, tổng hợp tài liệu | Commit `40b8c45`, `69bfe00`, `1c4e2d5`, `cd5105e`, `e77e387`; phụ trách T01 |
 | Nguyễn Thị Hằng My | Chưa có commit đứng tên | Schema, các phép biến đổi T1–T4, quy tắc chất lượng | Phụ trách T02. Minh chứng riêng: thành viên bổ sung |
 | Nguyễn Hoàng Dương | `hduowg28` | Môi trường, nạp dữ liệu, kiểm manifest, chạy lại | Commit `694f102`, `eccd48e`, `f3cbc2b`, `a4e66cd`; phụ trách T04, T05, T04-full |
-| Thân Văn Dũng | `DUNGTRAILE` | Lưu trữ và truy vấn CP5, pipeline một lệnh và kiểm thử CP6 | Commit `4a4e7f2`, `28bb00e`, `aa67755`; phụ trách T03, T06, T03-full |
+| Thân Văn Dũng | `DUNGTRAILE` | Lưu trữ và truy vấn CP5, pipeline một lệnh và kiểm thử CP6 | Commit `42d9bbd`, `d094374`, `5effb2b`; phụ trách T03, T06, T03-full |
 
 ## Phần mỗi người cần giải thích được
 

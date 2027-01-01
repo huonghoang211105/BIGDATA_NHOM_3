@@ -1,6 +1,6 @@
 # Báo cáo Checkpoint 4 — Benchmark & tối ưu pipeline
 
-**Nhóm 3** · Baseline commit **`ae84592`** (tag `checkpoint-4-baseline`) · Optimized commit **`d2b15a5`** (tag `checkpoint-4-optimized`)
+**Nhóm 3** · Baseline commit **`1c4e2d5`** (tag `checkpoint-4-baseline`) · Optimized commit **`cd5105e`** (tag `checkpoint-4-optimized`)
 
 | Median runtime (exp1) | Speedup | Correctness | Quyết định |
 |---|---|---|---|

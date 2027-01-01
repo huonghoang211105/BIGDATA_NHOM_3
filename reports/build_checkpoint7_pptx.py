@@ -271,10 +271,10 @@ Câu hỏi cá nhân thường gặp: bạn làm phần nào, chỉ một đoạ
       ('Kết luận', ['Pipeline batch có kiểm soát lỗi, đã chạy trên hai máy với kết quả trùng nhau. Việc tiếp theo: nguồn event và cảnh báo sớm.'])],
          top=5.75, bottom=6.75, label=1.4, size=16)
     team = [['Thành viên', 'Phần phụ trách', 'Minh chứng'],
-            ['Hương', 'Pipeline CP3, đo và tối ưu CP4, tổng hợp tài liệu', 'Commit eee6567, ae84592, d2b15a5'],
+            ['Hương', 'Pipeline CP3, đo và tối ưu CP4, tổng hợp tài liệu', 'Commit 69bfe00, 1c4e2d5, cd5105e'],
             ['Hằng My', 'Schema, quy tắc chất lượng', 'Phụ trách test T02'],
             ['Dương', 'Môi trường, nạp dữ liệu, manifest; chạy lại', 'Commit 694f102, eccd48e; T04, T05'],
-            ['Dũng', 'Lưu trữ, truy vấn, pipeline một lệnh, kiểm thử', 'Commit 4a4e7f2, 28bb00e; T03, T06']]
+            ['Dũng', 'Lưu trữ, truy vấn, pipeline một lệnh, kiểm thử', 'Commit 42d9bbd, d094374; T03, T06']]
     table(s[9], 0.68, 2.15, [1.6, 5.9, 4.45], team, row_height=0.66, size=16, left=(0, 1, 2))
     prs.save(OUT)
     print('->', OUT.relative_to(ROOT).as_posix(), '|', d['run_dir'].name)
