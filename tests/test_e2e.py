@@ -1,10 +1,13 @@
-"""T01–T06 của Checkpoint 6: gọi đúng lệnh thật (run_pipeline.py, serve.py) trong sandbox.
+"""T01–T06 (Checkpoint 6, dùng lại cho Checkpoint 7): gọi đúng lệnh thật (run_pipeline.py, serve.py) trong sandbox.
 
     python tests/test_e2e.py          # fixture 17 dòng
     python tests/test_e2e.py --full   # thêm T03-full, T04-full trên PaySim thật (chạy pipeline thật 2 lần)
+    python tests/test_e2e.py --part fixture --session X    # tách đôi --full: hai phần độc lập, cùng tên phiên
+    python tests/test_e2e.py --part paysim  --session X    # thì gộp chung một bảng kết quả
 
 Sandbox: output/cp6_tests/<phiên>/ (ngoài Git). Không đụng data/raw, metadata/ hay output/storage khi không có
---full. Kết quả: reports/test-results.csv (chỉ ghi khi có --full); log từng bước: evidence/checkpoint6/tests/<phiên>/.
+--full. Kết quả: reports/test-results-checkpoint7.csv (chỉ ghi khi đủ cả 8 test); log: evidence/checkpoint7/tests/<phiên>/.
+Bản của Checkpoint 6 (reports/test-results.csv, evidence/checkpoint6/) giữ nguyên, không bị ghi đè.
 Exit 0 chỉ khi mọi test PASS; exit 2 khi máy thiếu Java, PySpark hoặc winutils (in rõ thiếu gì). Test không chạy được vì bước trước hỏng thì ghi BLOCKED.
 """
 import argparse
@@ -25,10 +28,11 @@ import storage_common as C  # noqa: E402
 
 SESSION = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 BOX = C.ROOT / 'output' / 'cp6_tests' / SESSION
-EVIDENCE = C.ROOT / 'evidence' / 'checkpoint6' / 'tests' / SESSION
+EVIDENCE = C.ROOT / 'evidence' / 'checkpoint7' / 'tests' / SESSION
 FIXTURES = C.ROOT / 'data' / 'fixtures'
 EXPECTED = C.load(FIXTURES / 'expected.json')
 RESULTS = []
+ALL_TESTS = ('T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T03-full', 'T04-full')
 
 
 def preflight():
@@ -289,18 +293,29 @@ def full_tests():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--full', action='store_true', help='Chạy thêm trên toàn bộ PaySim.')
+    parser.add_argument('--part', choices=('fixture', 'paysim'), help='Chỉ chạy một nửa của --full.')
+    parser.add_argument('--session', default=SESSION, help='Tên phiên, để gộp kết quả hai phần.')
     args = parser.parse_args()
+    global BOX, EVIDENCE
+    BOX, EVIDENCE = BOX.parent / args.session, EVIDENCE.parent / args.session
     problems = preflight()
     if problems:
         print('\nMÔI TRƯỜNG CHƯA ĐỦ, chưa chạy test nào:')
         for problem in problems:
             print(f'  - {problem}')
         return 2
-    fixture_tests()
-    if args.full:
+    if args.part != 'paysim':
+        fixture_tests()
+    if args.full or args.part == 'paysim':
         full_tests()
-    # Chỉ phiên --full được ghi đè bảng nộp; phiên nhanh chỉ ghi vào thư mục evidence của nó.
-    for path in [EVIDENCE / 'test-results.csv'] + ([C.ROOT / 'reports' / 'test-results.csv'] if args.full else []):
+    # Gộp với phần kia của cùng phiên (nếu có). Đủ 8 test mới ghi bảng nộp.
+    table = EVIDENCE / 'test-results.csv'
+    if table.is_file():
+        with table.open(encoding='utf-8', newline='') as file:
+            RESULTS.extend(r for r in csv.DictReader(file) if r['test_id'] not in {x['test_id'] for x in RESULTS})
+    RESULTS.sort(key=lambda r: ALL_TESTS.index(r['test_id']))
+    complete = {r['test_id'] for r in RESULTS} == set(ALL_TESTS)
+    for path in [table] + ([C.ROOT / 'reports' / 'test-results-checkpoint7.csv'] if complete else []):
         with path.open('w', encoding='utf-8', newline='') as file:
             writer = csv.DictWriter(file, fieldnames=list(RESULTS[0]))
             writer.writeheader()

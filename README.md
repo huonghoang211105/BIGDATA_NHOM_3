@@ -1,8 +1,9 @@
-# Nhóm 3 — Hệ Thống Phát Hiện Gian Lận Tài Chính Theo Thời Gian Thực
+# Nhóm 3 — Phát hiện gian lận tài chính trên dữ liệu PaySim
 
 ## Đề tài và Thành viên Nhóm 3
 
-- **Đề tài:** Hệ thống phát hiện gian lận tài chính theo thời gian thực (Financial Fraud Detection on PaySim).
+- **Đề tài:** Phát hiện gian lận tài chính trên dữ liệu PaySim (Financial Fraud Detection on PaySim).
+- **Lưu ý về tên:** tên đăng ký có cụm "theo thời gian thực". Hệ thống đã làm là **xử lý theo lô**, nên bản nộp cuối bỏ cụm này.
 - **Thành viên nhóm:**
   1. **Hoàng Thị Diệu Hương** (Nhóm trưởng) — Thu thập evidence, tổng hợp báo cáo slide/markdown, hoàn thiện tài liệu dự án.
   2. **Nguyễn Thị Hằng My** — Quản lý schema, thiết kế các phép biến đổi T1–T4, quy tắc data quality và invariants.
@@ -21,7 +22,7 @@ python src/serve.py --day 1 --config config/pipeline.fixture.json       # hỏi 
 python tests/test_e2e.py                                                # T01–T06, khoảng 2 phút
 ```
 
-Hệ thống là **batch**, chưa có streaming. Chi tiết: mục 10.
+Hệ thống là **batch**, chưa có streaming. Cài đặt và xử lý lỗi: mục 10. Bản nộp cuối và demo: mục 11.
 
 ---
 
@@ -29,7 +30,7 @@ Hệ thống là **batch**, chưa có streaming. Chi tiết: mục 10.
 
 ```text
 BIGDATA_NHOM_3/
-├── README.md                           # Tài liệu tổng thể hướng dẫn đồ án (CP2 → CP6)
+├── README.md                           # Tài liệu tổng thể hướng dẫn đồ án (CP2 → CP7)
 ├── requirements.txt                    # Thư viện phụ thuộc (pyspark==3.5.9, ghim cứng)
 ├── .gitignore                          # Cấu hình loại trừ raw lớn, venv, output
 │
@@ -620,7 +621,7 @@ python src/serve.py --top-days
 python src/run_pipeline.py --status          # lịch sử chạy, runtime, lần công bố gần nhất
 
 python tests/test_e2e.py                     # T01–T06, fixture trong sandbox
-python tests/test_e2e.py --full              # thêm PaySim thật, ghi reports/test-results.csv
+python tests/test_e2e.py --full              # thêm PaySim thật, ghi reports/test-results-checkpoint7.csv
 python src/pipeline_benchmark.py --runs 5    # khoảng 10 phút
 python reports/build_checkpoint6_pptx.py     # dựng lại slide, cần python-pptx
 ```
@@ -640,7 +641,7 @@ Thư mục build của run lỗi còn lại trong `output/storage/` để tra c�
 
 ### 10.4. Đối chiếu code với evidence
 
-Mỗi run ghi `code_sha256`, băm từ `src/*.py` và `sql/*.sql`. Tính lại trên commit đang có rồi so với `evidence/checkpoint6/runs/*/run.json`:
+Mỗi run ghi `code_sha256`, băm từ `src/*.py` và `sql/*.sql`. Tính lại trên commit đang có rồi so với `evidence/checkpoint7/runs/*/run.json` (hoặc `checkpoint6`, code hai bản giống nhau):
 
 ```powershell
 python -c "import sys; sys.path.insert(0, 'src'); import run_pipeline; print(run_pipeline.code_sha256())"
@@ -651,3 +652,50 @@ python -c "import sys; sys.path.insert(0, 'src'); import run_pipeline; print(run
 - Chạy local một máy, một tiến trình ghi tại một thời điểm.
 - Mỗi snapshot mới phải cập nhật SHA-256 và các số đối soát trong config.
 - Thống kê gian lận đã gắn nhãn, chưa dự đoán và chưa xử lý theo thời gian thực.
+
+---
+
+## 11. Checkpoint 7 — Bản nộp cuối và bảo vệ
+
+`src/` và `sql/` giữ nguyên từ Checkpoint 6 (`code_sha256` = `1b2a662152ba…`). Checkpoint 7 chạy lại test và benchmark trên đúng bản này.
+
+| Sản phẩm | Vị trí |
+|---|---|
+| Báo cáo tổng kết | `reports/BigData_DoAn7_Bao_Cao_Tong_Ket_Nhom3.docx` |
+| Slide bảo vệ, 10 trang | `reports/BigData_DoAn7_Final_Report_Nhom3.pptx` |
+| Đóng góp cá nhân | [`reports/dong-gop-ca-nhan.md`](reports/dong-gop-ca-nhan.md) |
+| Kịch bản bảo vệ, demo, hỏi đáp | [`reports/kich-ban-checkpoint7.md`](reports/kich-ban-checkpoint7.md) |
+| Kết quả test | [`reports/test-results-checkpoint7.csv`](reports/test-results-checkpoint7.csv), log ở [`evidence/checkpoint7/`](evidence/checkpoint7/) |
+| Lỗi và rủi ro còn lại | [`reports/issue-log.md`](reports/issue-log.md) |
+
+### 11.1. Demo 3 phút
+
+```powershell
+python src/run_pipeline.py --config config/pipeline.fixture.json   # 17 dòng mẫu, chạy trực tiếp từ đầu đến cuối
+python src/serve.py --day 17                                       # truy vấn trên Gold PaySim đã build trước
+python src/run_pipeline.py --status                                # lịch sử chạy
+```
+
+Lệnh thứ hai cần đã chạy `python src/run_pipeline.py` ít nhất một lần trên máy đó.
+
+### 11.2. Chạy test theo từng phần
+
+`--full` gồm hai phần độc lập. Có thể tách ra; cùng tên phiên thì kết quả gộp vào một bảng:
+
+```powershell
+python tests/test_e2e.py --part fixture --session thu1   # T01–T06, không cần PaySim
+python tests/test_e2e.py --part paysim  --session thu1   # T03-full, T04-full
+```
+
+Phần `paysim` cấp cho Spark tới 4 GB. Máy còn ít RAM trống thì chạy lần lượt.
+
+### 11.3. Dựng lại slide và báo cáo
+
+```powershell
+python -m pip install python-pptx python-docx matplotlib
+python reports/build_checkpoint7_figures.py
+python reports/build_checkpoint7_pptx.py
+python reports/build_checkpoint7_docx.py
+```
+
+Số đo được đọc từ evidence. Họ tên và MSSV nằm ở `reports/thanh_vien.json`.

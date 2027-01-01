@@ -5,7 +5,7 @@
   "raw_root": "data/raw",
   "metadata_dir": "metadata",
   "storage_root": "output/storage",
-  "evidence_root": "evidence/checkpoint6/runs",
+  "evidence_root": "evidence/checkpoint7/runs",
   "dimension": "config/dim_transaction_type.csv",
   "persist_classified": true,
   "serving_day": 17,

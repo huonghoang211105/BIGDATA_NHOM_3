@@ -52,7 +52,7 @@ def main():
     run_dir = sorted((EVIDENCE / 'runs').iterdir())[0]
     run, quality = load(run_dir / 'run.json'), load(run_dir / 'quality.json')
     risk = load(run_dir / 'serving_risk_by_type.json')['rows']
-    bench_dir = sorted(EVIDENCE.glob('bench_*'))[-1]
+    bench_dir = EVIDENCE / 'bench_20261218T010146Z'  # phiên của CP6; phiên sau là đo lại cho CP7
     bench = load(bench_dir / 'summary.json')
     with (ROOT / 'reports' / 'test-results.csv').open(encoding='utf-8', newline='') as file:
         tests = list(csv.DictReader(file))

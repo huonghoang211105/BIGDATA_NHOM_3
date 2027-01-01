@@ -1,0 +1,79 @@
+{
+  "session": "bench_20261228T123052Z",
+  "runs_per_variant": 3,
+  "correctness": "PASS",
+  "reference": {
+    "snapshot_sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
+    "rows_in": 6362620,
+    "rows_accepted": 6362620,
+    "rows_rejected": 0,
+    "gold_rows": 152,
+    "total_amount": "1144392944759.77",
+    "fraud_count": 8213,
+    "fraud_amount": "12056415427.84",
+    "gold_sha256": "938c3365d33baaab4e99d232b8bdf0d70ad4aa98dee4ac039f596b94ad1ad0f5",
+    "silver_hash_sum": "18849207083533804390526"
+  },
+  "code_sha256": "1b2a662152ba8b9de059190d1a0f7ad97486ec380537f3851a3e9c81dc0c27ef",
+  "environment": {
+    "git_commit": "f4151ed1d31db73c2f7b09a04752f0f3ab4c5ef6",
+    "git_dirty": true,
+    "spark": "3.5.9",
+    "python": "3.11.9",
+    "java": "17.0.21.1",
+    "os": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "master": "local[*]",
+    "driver_memory": "4g",
+    "shuffle_partitions": "200",
+    "aqe": "true"
+  },
+  "elapsed_seconds": {
+    "baseline": {
+      "median": 96.799,
+      "min": 69.235,
+      "max": 103.749,
+      "runs": [
+        103.749,
+        69.235,
+        96.799
+      ]
+    },
+    "optimized": {
+      "median": 95.203,
+      "min": 76.413,
+      "max": 104.838,
+      "runs": [
+        95.203,
+        76.413,
+        104.838
+      ]
+    },
+    "speedup": 1.017,
+    "ranges_overlap": true
+  },
+  "build_seconds": {
+    "baseline": {
+      "median": 74.812,
+      "min": 60.395,
+      "max": 85.382,
+      "runs": [
+        85.382,
+        60.395,
+        74.812
+      ]
+    },
+    "optimized": {
+      "median": 77.08,
+      "min": 60.825,
+      "max": 77.152,
+      "runs": [
+        77.08,
+        60.825,
+        77.152
+      ]
+    },
+    "speedup": 0.971,
+    "ranges_overlap": true
+  }
+}
